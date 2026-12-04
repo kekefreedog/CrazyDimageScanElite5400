@@ -2,7 +2,7 @@
 
 A macOS terminal application for digitizing 35 mm film on the original Minolta DiMAGE Scan Elite 5400 (FS-V4, USB ID `0686:400e`). This model has a front focus dial and accepts a four-slide or six-frame film holder. The driver targets the original 5400. The 5400 II uses different hardware.
 
-For manuals, service drawings, part numbers, USB checks and help with a stuck holder, see the [5400 technical and repair reference](docs/5400-service-reference.md).
+For manuals, service drawings, part numbers, USB checks and help with a stuck holder, see the [technical and repair reference](docs/5400-service-reference.md) or its [printable offline PDF](docs/5400-service-reference.pdf). If you have the original hardware, software and 2890 service PDFs, place them in `Scanner Files/Official Minolta/` and verify the archived editions from the project root with `shasum -a 256 -c docs/minolta-manuals.sha256`.
 
 ## Install on macOS
 

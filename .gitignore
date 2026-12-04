@@ -31,3 +31,5 @@ __pycache__/
 !/docs/
 /docs/*
 !/docs/5400-service-reference.md
+!/docs/5400-service-reference.pdf
+!/docs/minolta-manuals.sha256
