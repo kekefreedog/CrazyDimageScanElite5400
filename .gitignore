@@ -23,7 +23,8 @@
 !/Scanner Files/Software/contact_sheet.m
 
 /scanned/
-/Previews/
+/[Pp]review/
+/[Pp]reviews/
 /Scanner Files/Sessions/
 .DS_Store
 __pycache__/
