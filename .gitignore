@@ -1,5 +1,5 @@
 # The working directory also holds personal scans, recovery data and vendor media.
-# Only project sources belong in a public checkout.
+# Allow project sources and the three published Minolta manuals.
 /*
 !/.gitignore
 !/LICENSE
@@ -12,6 +12,11 @@
 !/Scanner Files/Preview.command
 !/Scanner Files/Driver/
 !/Scanner Files/Software/
+!/Scanner Files/Official Minolta/
+/Scanner Files/Official Minolta/*
+!/Scanner Files/Official Minolta/Hardware manual.pdf
+!/Scanner Files/Official Minolta/Software manual.pdf
+!/Scanner Files/Official Minolta/Service manual 2890.pdf
 /Scanner Files/Driver/*
 !/Scanner Files/Driver/*.patch
 !/Scanner Files/Driver/minolta_focus.c

@@ -2,7 +2,15 @@
 
 A macOS terminal application for digitizing 35 mm film on the original Minolta DiMAGE Scan Elite 5400 (FS-V4, USB ID `0686:400e`). This model has a front focus dial and accepts a four-slide or six-frame film holder. The driver targets the original 5400. The 5400 II uses different hardware.
 
-For manuals, service drawings, part numbers, USB checks and help with a stuck holder, see the [technical and repair reference](docs/5400-service-reference.md) or its [printable offline PDF](docs/5400-service-reference.pdf). If you have the original hardware, software and 2890 service PDFs, place them in `Scanner Files/Official Minolta/` and verify the archived editions from the project root with `shasum -a 256 -c docs/minolta-manuals.sha256`.
+For manuals, service drawings, part numbers, USB checks and help with a stuck holder, see the [technical and repair reference](docs/5400-service-reference.md) or its [printable offline PDF](docs/5400-service-reference.pdf).
+
+## Original Minolta manuals
+
+- [DiMAGE Scan Elite 5400 hardware manual (PDF)](Scanner%20Files/Official%20Minolta/Hardware%20manual.pdf)
+- [DiMAGE Scan Utility software manual (PDF)](Scanner%20Files/Official%20Minolta/Software%20manual.pdf)
+- [DiMAGE Scan Elite 5400 service manual, model 2890 (PDF)](Scanner%20Files/Official%20Minolta/Service%20manual%202890.pdf)
+
+All three PDFs are included for offline use. To verify them, run `shasum -a 256 -c docs/minolta-manuals.sha256` from the project root.
 
 ## Install on macOS
 
@@ -53,4 +61,4 @@ Each production folder is named for its first capture. TIFFs use lossless ZIP co
 
 ## License
 
-The application, contact-sheet renderer and project documentation are available under the [MIT License](LICENSE). The modified SANE Avision backend and its patches use the upstream GPL-2.0-or-later terms with the SANE linking exception. See the [SANE licensing notes](Scanner%20Files/Driver/LICENSE) and [GPL text](Scanner%20Files/Driver/COPYING). Minolta retains the rights to its firmware, profiles and manuals. The public project links to the manuals and reads the vendor files from your local installation.
+The application, contact-sheet renderer and project-authored documentation are available under the [MIT License](LICENSE). The modified SANE Avision backend and its patches use the upstream GPL-2.0-or-later terms with the SANE linking exception. See the [SANE licensing notes](Scanner%20Files/Driver/LICENSE) and [GPL text](Scanner%20Files/Driver/COPYING). Minolta retains the rights to its firmware, profiles and manuals.
