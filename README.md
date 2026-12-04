@@ -12,6 +12,12 @@ For manuals, service drawings, part numbers, USB checks and help with a stuck ho
 
 All three PDFs are included for offline use. To verify them, run `shasum -a 256 -c docs/minolta-manuals.sha256` from the project root.
 
+## Offline repair library
+
+The [repair library](docs/repair-library/) includes component datasheets, photographs of the holders and lens assembly, optical test scans, and guides to color profiling and USB diagnostics. The [original Minolta manuals](docs/Official%20Minolta/) are also available as individual PDFs.
+
+[Download the project ZIP](https://github.com/kekefreedog/CrazyDimageScanElite5400/archive/refs/heads/main.zip), extract it, and open `docs/repair-library/index.html` in your browser. The index groups documents by symptom and links directly to the relevant service manual pages. To verify the collection, run `shasum -a 256 -c SHA256SUMS` from `docs/repair-library/`.
+
 ## Install on macOS
 
 The build has been tested on Apple silicon. The pinned OpenCV wheel for Apple silicon requires macOS 15 or later. Install the Xcode Command Line Tools and Homebrew, then run these commands from Terminal.
@@ -62,3 +68,5 @@ Each production folder is named for its first capture. TIFFs use lossless ZIP co
 ## License
 
 The application, contact-sheet renderer and project-authored documentation are available under the [MIT License](LICENSE). The modified SANE Avision backend and its patches use the upstream GPL-2.0-or-later terms with the SANE linking exception. See the [SANE licensing notes](Scanner%20Files/Driver/LICENSE) and [GPL text](Scanner%20Files/Driver/COPYING). Minolta retains the rights to its firmware, profiles and manuals.
+
+Third-party publications, photographs and charts in the repair library retain their original copyrights. The library links to their sources.

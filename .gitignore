@@ -1,7 +1,8 @@
 # The working directory also holds personal scans, recovery data and vendor media.
-# Allow project sources and the three published Minolta manuals.
+# Allow project sources, manuals and the offline repair library.
 /*
 !/.gitignore
+!/.gitattributes
 !/LICENSE
 !/README.md
 !/setup.sh
@@ -38,3 +39,23 @@ __pycache__/
 !/docs/5400-service-reference.md
 !/docs/5400-service-reference.pdf
 !/docs/minolta-manuals.sha256
+!/docs/Official Minolta/
+/docs/Official Minolta/*
+!/docs/Official Minolta/Hardware manual.pdf
+!/docs/Official Minolta/Software manual.pdf
+!/docs/Official Minolta/Service manual 2890.pdf
+!/docs/repair-library/
+/docs/repair-library/*
+!/docs/repair-library/index.html
+!/docs/repair-library/library.css
+!/docs/repair-library/SHA256SUMS
+!/docs/repair-library/field/
+/docs/repair-library/field/*
+!/docs/repair-library/field/*.html
+!/docs/repair-library/pdf/
+/docs/repair-library/pdf/*
+!/docs/repair-library/pdf/*.pdf
+!/docs/repair-library/photos/
+/docs/repair-library/photos/*
+!/docs/repair-library/photos/*.jpg
+!/docs/repair-library/photos/*.webp

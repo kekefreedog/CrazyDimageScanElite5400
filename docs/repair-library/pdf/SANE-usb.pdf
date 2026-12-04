@@ -1,0 +1,5471 @@
+%PDF-1.1
+1 0 obj
+<<
+>>
+endobj
+3 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/Name /F0
+/BaseFont /Times-Roman
+>>
+endobj
+4 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/Name /F1
+/BaseFont /Times-Bold
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/Name /F2
+/BaseFont /Times-Italic
+>>
+endobj
+6 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/Name /F3
+/BaseFont /Times-BoldItalic
+>>
+endobj
+7 0 obj
+<<
+/Length 8 0 R
+>>
+stream
+BT
+/F1 11 Tf
+68.024 702.988 Td
+(NAME) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+68.024 687.599 Td
+(sane-usb) Tj
+ET
+BT
+/F0 11 Tf
+109.263 687.599 Td
+(-) Tj
+ET
+BT
+/F0 11 Tf
+115.676 687.599 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+139.821 687.599 Td
+(configuration) Tj
+ET
+BT
+/F0 11 Tf
+201.839 687.599 Td
+(tips) Tj
+ET
+BT
+/F0 11 Tf
+220.484 687.599 Td
+(for) Tj
+ET
+BT
+/F0 11 Tf
+236.060 687.599 Td
+(SANE) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+68.024 656.821 Td
+(DESCRIPTION) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+68.024 641.432 Td
+(This) Tj
+ET
+BT
+/F0 11 Tf
+90.332 641.432 Td
+(manual) Tj
+ET
+BT
+/F0 11 Tf
+125.466 641.432 Td
+(page) Tj
+ET
+BT
+/F0 11 Tf
+148.984 641.432 Td
+(contains) Tj
+ET
+BT
+/F0 11 Tf
+188.397 641.432 Td
+(information) Tj
+ET
+BT
+/F0 11 Tf
+243.089 641.432 Td
+(on) Tj
+ET
+BT
+/F0 11 Tf
+256.839 641.432 Td
+(how) Tj
+ET
+BT
+/F0 11 Tf
+278.531 641.432 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+289.839 641.432 Td
+(access) Tj
+ET
+BT
+/F0 11 Tf
+320.683 641.432 Td
+(scanners) Tj
+ET
+BT
+/F0 11 Tf
+361.306 641.432 Td
+(with) Tj
+ET
+BT
+/F0 11 Tf
+383.614 641.432 Td
+(a) Tj
+ET
+BT
+/F0 11 Tf
+391.248 641.432 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+415.393 641.432 Td
+(interface.) Tj
+ET
+BT
+/F0 11 Tf
+459.371 641.432 Td
+(It) Tj
+ET
+BT
+/F0 11 Tf
+468.842 641.432 Td
+(focuses) Tj
+ET
+BT
+/F0 11 Tf
+504.581 641.432 Td
+(on) Tj
+ET
+BT
+/F0 11 Tf
+518.331 641.432 Td
+(two) Tj
+ET
+BT
+/F0 11 Tf
+68.024 626.043 Td
+(main) Tj
+ET
+BT
+/F0 11 Tf
+92.774 626.043 Td
+(topics:) Tj
+ET
+BT
+/F0 11 Tf
+124.861 626.043 Td
+(getting) Tj
+ET
+BT
+/F0 11 Tf
+158.169 626.043 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+174.361 626.043 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+210.705 626.043 Td
+(detected) Tj
+ET
+BT
+/F0 11 Tf
+250.107 626.043 Td
+(by) Tj
+ET
+BT
+/F0 11 Tf
+263.857 626.043 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+280.049 626.043 Td
+(operating) Tj
+ET
+BT
+/F0 11 Tf
+324.346 626.043 Td
+(system) Tj
+ET
+BT
+/F0 11 Tf
+357.654 626.043 Td
+(kernel) Tj
+ET
+BT
+/F0 11 Tf
+387.893 626.043 Td
+(and) Tj
+ET
+BT
+/F0 11 Tf
+406.527 626.043 Td
+(using) Tj
+ET
+BT
+/F0 11 Tf
+433.114 626.043 Td
+(it) Tj
+ET
+BT
+/F0 11 Tf
+441.980 626.043 Td
+(with) Tj
+ET
+BT
+/F0 11 Tf
+464.288 626.043 Td
+(SANE.) Tj
+ET
+BT
+/F0 11 Tf
+68.024 595.265 Td
+(This) Tj
+ET
+BT
+/F0 11 Tf
+90.332 595.265 Td
+(page) Tj
+ET
+BT
+/F0 11 Tf
+113.850 595.265 Td
+(applies) Tj
+ET
+BT
+/F0 11 Tf
+147.763 595.265 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+159.071 595.265 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+183.216 595.265 Td
+(most) Tj
+ET
+BT
+/F0 11 Tf
+207.361 595.265 Td
+(backends) Tj
+ET
+BT
+/F0 11 Tf
+251.042 595.265 Td
+(and) Tj
+ET
+BT
+/F0 11 Tf
+269.676 595.265 Td
+(scanners,) Tj
+ET
+BT
+/F0 11 Tf
+313.049 595.265 Td
+(as) Tj
+ET
+BT
+/F0 11 Tf
+324.962 595.265 Td
+(they) Tj
+ET
+BT
+/F0 11 Tf
+346.654 595.265 Td
+(use) Tj
+ET
+BT
+/F0 11 Tf
+364.067 595.265 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+380.259 595.265 Td
+(generic) Tj
+ET
+BT
+/F0 11 Tf
+415.382 595.265 Td
+(sanei_usb) Tj
+ET
+BT
+/F0 11 Tf
+461.516 595.265 Td
+(interface.) Tj
+ET
+BT
+/F0 11 Tf
+68.024 579.876 Td
+(However,) Tj
+ET
+BT
+/F0 11 Tf
+113.839 579.876 Td
+(there) Tj
+ET
+BT
+/F0 11 Tf
+138.578 579.876 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+148.665 579.876 Td
+(one) Tj
+ET
+BT
+/F0 11 Tf
+167.299 579.876 Td
+(exception:) Tj
+ET
+BT
+/F0 11 Tf
+215.875 579.876 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+240.020 579.876 Td
+(Scanners) Tj
+ET
+BT
+/F0 11 Tf
+282.480 579.876 Td
+(supported) Tj
+ET
+BT
+/F0 11 Tf
+328.614 579.876 Td
+(by) Tj
+ET
+BT
+/F0 11 Tf
+342.364 579.876 Td
+(the) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+358.556 579.876 Td
+(sane-microtek2) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+430.650 579.876 Td
+(\(5\)) Tj
+ET
+BT
+/F0 11 Tf
+446.226 579.876 Td
+(backend) Tj
+ET
+BT
+/F0 11 Tf
+485.628 579.876 Td
+(need) Tj
+ET
+BT
+/F0 11 Tf
+509.146 579.876 Td
+(a) Tj
+ET
+BT
+/F0 11 Tf
+516.780 579.876 Td
+(special) Tj
+ET
+BT
+/F0 11 Tf
+68.024 564.487 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+92.169 564.487 Td
+(kernel) Tj
+ET
+BT
+/F0 11 Tf
+122.408 564.487 Td
+(driver.) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+68.024 518.320 Td
+(QUICK) Tj
+ET
+BT
+/F1 11 Tf
+108.053 518.320 Td
+(START) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+68.024 502.931 Td
+(This) Tj
+ET
+BT
+/F0 11 Tf
+90.332 502.931 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+100.419 502.931 Td
+(a) Tj
+ET
+BT
+/F0 11 Tf
+108.053 502.931 Td
+(short) Tj
+ET
+BT
+/F0 11 Tf
+132.803 502.931 Td
+(HOWTO-like) Tj
+ET
+BT
+/F0 11 Tf
+196.647 502.931 Td
+(section.) Tj
+ET
+BT
+/F0 11 Tf
+233.310 502.931 Td
+(For) Tj
+ET
+BT
+/F0 11 Tf
+251.339 502.931 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+267.531 502.931 Td
+(full) Tj
+ET
+BT
+/F0 11 Tf
+285.560 502.931 Td
+(details,) Tj
+ET
+BT
+/F0 11 Tf
+319.781 502.931 Td
+(read) Tj
+ET
+BT
+/F0 11 Tf
+341.462 502.931 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+357.654 502.931 Td
+(following) Tj
+ET
+BT
+/F0 11 Tf
+403.183 502.931 Td
+(sections.) Tj
+ET
+BT
+/F0 11 Tf
+444.125 502.931 Td
+(The) Tj
+ET
+BT
+/F0 11 Tf
+463.980 502.931 Td
+(goal) Tj
+ET
+BT
+/F0 11 Tf
+485.672 502.931 Td
+(of) Tj
+ET
+BT
+/F0 11 Tf
+497.585 502.931 Td
+(this) Tj
+ET
+BT
+/F0 11 Tf
+68.024 487.542 Td
+(section) Tj
+ET
+BT
+/F0 11 Tf
+101.937 487.542 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+112.024 487.542 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+123.332 487.542 Td
+(get) Tj
+ET
+BT
+/F0 11 Tf
+139.524 487.542 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+155.716 487.542 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+192.060 487.542 Td
+(detected) Tj
+ET
+BT
+/F0 11 Tf
+231.462 487.542 Td
+(by) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+245.212 487.542 Td
+(sane-find-scanner) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+328.933 487.542 Td
+(\(1\).) Tj
+ET
+BT
+/F0 11 Tf
+68.024 456.764 Td
+(Run) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+89.111 456.764 Td
+(sane-find-scanner) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+172.832 456.764 Td
+(\(1\).) Tj
+ET
+BT
+/F0 11 Tf
+193.908 456.764 Td
+(If) Tj
+ET
+BT
+/F0 11 Tf
+203.984 456.764 Td
+(it) Tj
+ET
+BT
+/F0 11 Tf
+212.850 456.764 Td
+(lists) Tj
+ET
+BT
+/F0 11 Tf
+233.332 456.764 Td
+(your) Tj
+ET
+BT
+/F0 11 Tf
+256.245 456.764 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+292.589 456.764 Td
+(with) Tj
+ET
+BT
+/F0 11 Tf
+314.897 456.764 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+331.089 456.764 Td
+(correct) Tj
+ET
+BT
+/F0 11 Tf
+364.375 456.764 Td
+(vendor) Tj
+ET
+BT
+/F0 11 Tf
+397.672 456.764 Td
+(and) Tj
+ET
+BT
+/F0 11 Tf
+416.306 456.764 Td
+(product) Tj
+ET
+BT
+/F0 11 Tf
+452.661 456.764 Td
+(ids,) Tj
+ET
+BT
+/F0 11 Tf
+470.998 456.764 Td
+(you) Tj
+ET
+BT
+/F0 11 Tf
+490.248 456.764 Td
+(are) Tj
+ET
+BT
+/F0 11 Tf
+506.429 456.764 Td
+(done.) Tj
+ET
+BT
+/F0 11 Tf
+533.313 456.764 Td
+(See) Tj
+ET
+BT
+/F0 11 Tf
+68.024 441.375 Td
+(section) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+101.937 441.375 Td
+(SANE) Tj
+ET
+BT
+/F1 11 Tf
+134.024 441.375 Td
+(ISSUES) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+174.680 441.375 Td
+(for) Tj
+ET
+BT
+/F0 11 Tf
+190.256 441.375 Td
+(details) Tj
+ET
+BT
+/F0 11 Tf
+221.727 441.375 Td
+(on) Tj
+ET
+BT
+/F0 11 Tf
+235.477 441.375 Td
+(how) Tj
+ET
+BT
+/F0 11 Tf
+257.169 441.375 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+268.477 441.375 Td
+(go) Tj
+ET
+BT
+/F0 11 Tf
+282.227 441.375 Td
+(on.) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+68.024 410.597 Td
+(sane-find-scanner) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+151.745 410.597 Td
+(\(1\)) Tj
+ET
+BT
+/F0 11 Tf
+167.321 410.597 Td
+(doesn't) Tj
+ET
+BT
+/F0 11 Tf
+202.455 410.597 Td
+(list) Tj
+ET
+BT
+/F0 11 Tf
+218.658 410.597 Td
+(your) Tj
+ET
+BT
+/F0 11 Tf
+241.571 410.597 Td
+(scanner?) Tj
+ET
+BT
+/F0 11 Tf
+282.799 410.597 Td
+(Does) Tj
+ET
+BT
+/F0 11 Tf
+308.154 410.597 Td
+(it) Tj
+ET
+BT
+/F0 11 Tf
+317.020 410.597 Td
+(work) Tj
+ET
+BT
+/F0 11 Tf
+342.375 410.597 Td
+(as) Tj
+ET
+BT
+/F0 11 Tf
+354.288 410.597 Td
+(root?) Tj
+ET
+BT
+/F0 11 Tf
+379.643 410.597 Td
+(If) Tj
+ET
+BT
+/F0 11 Tf
+389.719 410.597 Td
+(yes,) Tj
+ET
+BT
+/F0 11 Tf
+409.882 410.597 Td
+(there) Tj
+ET
+BT
+/F0 11 Tf
+434.621 410.597 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+444.708 410.597 Td
+(a) Tj
+ET
+BT
+/F0 11 Tf
+452.342 410.597 Td
+(permission) Tj
+ET
+BT
+/F0 11 Tf
+503.371 410.597 Td
+(issue.) Tj
+ET
+BT
+/F0 11 Tf
+533.621 410.597 Td
+(See) Tj
+ET
+BT
+/F0 11 Tf
+68.024 395.208 Td
+(the) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+84.216 395.208 Td
+(LIBUSB) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+127.314 395.208 Td
+(section) Tj
+ET
+BT
+/F0 11 Tf
+161.227 395.208 Td
+(for) Tj
+ET
+BT
+/F0 11 Tf
+176.803 395.208 Td
+(details.) Tj
+ET
+BT
+/F0 11 Tf
+68.024 364.430 Td
+(Nothing) Tj
+ET
+BT
+/F0 11 Tf
+106.832 364.430 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+116.919 364.430 Td
+(found) Tj
+ET
+BT
+/F0 11 Tf
+145.332 364.430 Td
+(even) Tj
+ET
+BT
+/F0 11 Tf
+168.850 364.430 Td
+(as) Tj
+ET
+BT
+/F0 11 Tf
+180.763 364.430 Td
+(root?) Tj
+ET
+BT
+/F0 11 Tf
+206.118 364.430 Td
+(Check) Tj
+ET
+BT
+/F0 11 Tf
+236.973 364.430 Td
+(that) Tj
+ET
+BT
+/F0 11 Tf
+256.223 364.430 Td
+(your) Tj
+ET
+BT
+/F0 11 Tf
+279.136 364.430 Td
+(kernel) Tj
+ET
+BT
+/F0 11 Tf
+309.375 364.430 Td
+(supports) Tj
+ET
+BT
+/F0 11 Tf
+349.404 364.430 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+373.549 364.430 Td
+(and) Tj
+ET
+BT
+/F0 11 Tf
+392.183 364.430 Td
+(that) Tj
+ET
+BT
+/F0 11 Tf
+411.433 364.430 Td
+(libusb) Tj
+ET
+BT
+/F0 11 Tf
+441.078 364.430 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+451.165 364.430 Td
+(installed) Tj
+ET
+BT
+/F0 11 Tf
+491.194 364.430 Td
+(\(see) Tj
+ET
+BT
+/F0 11 Tf
+511.654 364.430 Td
+(section) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+68.024 349.041 Td
+(LIBUSB) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+108.372 349.041 Td
+(\).) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+68.024 302.874 Td
+(USB) Tj
+ET
+BT
+/F1 11 Tf
+92.169 302.874 Td
+(ACCESS) Tj
+ET
+BT
+/F1 11 Tf
+138.314 302.874 Td
+(METHODS) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+68.024 287.485 Td
+(For) Tj
+ET
+BT
+/F0 11 Tf
+86.053 287.485 Td
+(accessing) Tj
+ET
+BT
+/F0 11 Tf
+130.955 287.485 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+155.100 287.485 Td
+(devices,) Tj
+ET
+BT
+/F0 11 Tf
+193.589 287.485 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+209.781 287.485 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+233.926 287.485 Td
+(library) Tj
+ET
+BT
+/F0 11 Tf
+266.002 287.485 Td
+(libusb) Tj
+ET
+BT
+/F0 11 Tf
+295.647 287.485 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+305.734 287.485 Td
+(used.) Tj
+ET
+BT
+/F0 11 Tf
+331.397 287.485 Td
+(There) Tj
+ET
+BT
+/F0 11 Tf
+359.799 287.485 Td
+(used) Tj
+ET
+BT
+/F0 11 Tf
+382.712 287.485 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+394.020 287.485 Td
+(exist) Tj
+ET
+BT
+/F0 11 Tf
+417.549 287.485 Td
+(another) Tj
+ET
+BT
+/F0 11 Tf
+453.288 287.485 Td
+(method) Tj
+ET
+BT
+/F0 11 Tf
+489.038 287.485 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+500.346 287.485 Td
+(access) Tj
+ET
+BT
+/F0 11 Tf
+68.024 272.096 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+92.169 272.096 Td
+(devices:) Tj
+ET
+BT
+/F0 11 Tf
+130.966 272.096 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+147.158 272.096 Td
+(kernel) Tj
+ET
+BT
+/F0 11 Tf
+177.397 272.096 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+213.741 272.096 Td
+(driver.) Tj
+ET
+BT
+/F0 11 Tf
+245.509 272.096 Td
+(The) Tj
+ET
+BT
+/F0 11 Tf
+265.364 272.096 Td
+(kernel) Tj
+ET
+BT
+/F0 11 Tf
+295.603 272.096 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+331.947 272.096 Td
+(driver) Tj
+ET
+BT
+/F0 11 Tf
+360.965 272.096 Td
+(method) Tj
+ET
+BT
+/F0 11 Tf
+396.715 272.096 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+406.802 272.096 Td
+(deprecated) Tj
+ET
+BT
+/F0 11 Tf
+457.193 272.096 Td
+(and) Tj
+ET
+BT
+/F0 11 Tf
+475.827 272.096 Td
+(shouldn't) Tj
+ET
+BT
+/F0 11 Tf
+520.135 272.096 Td
+(be) Tj
+ET
+BT
+/F0 11 Tf
+68.024 256.707 Td
+(used) Tj
+ET
+BT
+/F0 11 Tf
+90.937 256.707 Td
+(anymore.) Tj
+ET
+BT
+/F0 11 Tf
+134.926 256.707 Td
+(It) Tj
+ET
+BT
+/F0 11 Tf
+144.397 256.707 Td
+(may) Tj
+ET
+BT
+/F0 11 Tf
+166.089 256.707 Td
+(be) Tj
+ET
+BT
+/F0 11 Tf
+179.223 256.707 Td
+(removed) Tj
+ET
+BT
+/F0 11 Tf
+220.462 256.707 Td
+(from) Tj
+ET
+BT
+/F0 11 Tf
+244.596 256.707 Td
+(SANE) Tj
+ET
+BT
+/F0 11 Tf
+276.067 256.707 Td
+(at) Tj
+ET
+BT
+/F0 11 Tf
+286.759 256.707 Td
+(any) Tj
+ET
+BT
+/F0 11 Tf
+305.393 256.707 Td
+(time.) Tj
+ET
+BT
+/F0 11 Tf
+330.451 256.707 Td
+(In) Tj
+ET
+BT
+/F0 11 Tf
+342.364 256.707 Td
+(Linux,) Tj
+ET
+BT
+/F0 11 Tf
+374.143 256.707 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+390.335 256.707 Td
+(kernel) Tj
+ET
+BT
+/F0 11 Tf
+420.574 256.707 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+456.918 256.707 Td
+(driver) Tj
+ET
+BT
+/F0 11 Tf
+485.936 256.707 Td
+(has) Tj
+ET
+BT
+/F0 11 Tf
+503.349 256.707 Td
+(been) Tj
+ET
+BT
+/F0 11 Tf
+68.024 241.318 Td
+(removed) Tj
+ET
+BT
+/F0 11 Tf
+109.263 241.318 Td
+(in) Tj
+ET
+BT
+/F0 11 Tf
+120.571 241.318 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+136.763 241.318 Td
+(2.6.*) Tj
+ET
+BT
+/F0 11 Tf
+161.513 241.318 Td
+(kernel) Tj
+ET
+BT
+/F0 11 Tf
+191.752 241.318 Td
+(series.) Tj
+ET
+BT
+/F0 11 Tf
+222.299 241.318 Td
+(Only) Tj
+ET
+BT
+/F0 11 Tf
+247.049 241.318 Td
+(libusb) Tj
+ET
+BT
+/F0 11 Tf
+276.694 241.318 Td
+(access) Tj
+ET
+BT
+/F0 11 Tf
+307.538 241.318 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+317.625 241.318 Td
+(documented) Tj
+ET
+BT
+/F0 11 Tf
+374.143 241.318 Td
+(in) Tj
+ET
+BT
+/F0 11 Tf
+385.451 241.318 Td
+(this) Tj
+ET
+BT
+/F0 11 Tf
+404.096 241.318 Td
+(manual) Tj
+ET
+BT
+/F0 11 Tf
+439.230 241.318 Td
+(page.) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+68.024 195.151 Td
+(LIBUSB) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+68.024 179.762 Td
+(SANE) Tj
+ET
+BT
+/F0 11 Tf
+99.495 179.762 Td
+(can) Tj
+ET
+BT
+/F0 11 Tf
+117.513 179.762 Td
+(only) Tj
+ET
+BT
+/F0 11 Tf
+139.821 179.762 Td
+(use) Tj
+ET
+BT
+/F0 11 Tf
+157.234 179.762 Td
+(libusb) Tj
+ET
+BT
+/F0 11 Tf
+186.879 179.762 Td
+(0.1.6) Tj
+ET
+BT
+/F0 11 Tf
+211.629 179.762 Td
+(or) Tj
+ET
+BT
+/F0 11 Tf
+223.542 179.762 Td
+(newer.) Tj
+ET
+BT
+/F0 11 Tf
+255.915 179.762 Td
+(It) Tj
+ET
+BT
+/F0 11 Tf
+265.386 179.762 Td
+(needs) Tj
+ET
+BT
+/F0 11 Tf
+293.183 179.762 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+304.491 179.762 Td
+(be) Tj
+ET
+BT
+/F0 11 Tf
+317.625 179.762 Td
+(installed) Tj
+ET
+BT
+/F0 11 Tf
+357.654 179.762 Td
+(at) Tj
+ET
+BT
+/F0 11 Tf
+368.346 179.762 Td
+(build-time.) Tj
+ET
+BT
+/F0 11 Tf
+419.683 179.762 Td
+(Modern) Tj
+ET
+BT
+/F0 11 Tf
+457.259 179.762 Td
+(Linux) Tj
+ET
+BT
+/F0 11 Tf
+486.288 179.762 Td
+(distributions) Tj
+ET
+BT
+/F0 11 Tf
+68.024 164.373 Td
+(and) Tj
+ET
+BT
+/F0 11 Tf
+86.658 164.373 Td
+(other) Tj
+ET
+BT
+/F0 11 Tf
+112.013 164.373 Td
+(operating) Tj
+ET
+BT
+/F0 11 Tf
+156.310 164.373 Td
+(systems) Tj
+ET
+BT
+/F0 11 Tf
+193.897 164.373 Td
+(come) Tj
+ET
+BT
+/F0 11 Tf
+220.473 164.373 Td
+(with) Tj
+ET
+BT
+/F0 11 Tf
+242.781 164.373 Td
+(libusb.) Tj
+ET
+BT
+/F0 11 Tf
+68.024 133.595 Td
+(Libusb) Tj
+ET
+BT
+/F0 11 Tf
+101.332 133.595 Td
+(can) Tj
+ET
+BT
+/F0 11 Tf
+119.350 133.595 Td
+(only) Tj
+ET
+BT
+/F0 11 Tf
+141.658 133.595 Td
+(access) Tj
+ET
+BT
+/F0 11 Tf
+172.502 133.595 Td
+(your) Tj
+ET
+BT
+/F0 11 Tf
+195.415 133.595 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+231.759 133.595 Td
+(if) Tj
+ET
+BT
+/F0 11 Tf
+241.230 133.595 Td
+(it's) Tj
+ET
+BT
+/F0 11 Tf
+258.038 133.595 Td
+(not) Tj
+ET
+BT
+/F0 11 Tf
+274.846 133.595 Td
+(claimed) Tj
+ET
+BT
+/F0 11 Tf
+312.422 133.595 Td
+(by) Tj
+ET
+BT
+/F0 11 Tf
+326.172 133.595 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+342.364 133.595 Td
+(kernel) Tj
+ET
+BT
+/F0 11 Tf
+372.603 133.595 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+408.947 133.595 Td
+(driver.) Tj
+ET
+BT
+/F0 11 Tf
+440.715 133.595 Td
+(If) Tj
+ET
+BT
+/F0 11 Tf
+450.791 133.595 Td
+(you) Tj
+ET
+BT
+/F0 11 Tf
+470.041 133.595 Td
+(want) Tj
+ET
+BT
+/F0 11 Tf
+494.175 133.595 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+505.483 133.595 Td
+(use) Tj
+ET
+BT
+/F0 11 Tf
+68.024 118.206 Td
+(libusb,) Tj
+ET
+BT
+/F0 11 Tf
+100.419 118.206 Td
+(unload) Tj
+ET
+BT
+/F0 11 Tf
+133.111 118.206 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+149.303 118.206 Td
+(kernel) Tj
+ET
+BT
+/F0 11 Tf
+179.542 118.206 Td
+(driver) Tj
+ET
+BT
+/F0 11 Tf
+208.560 118.206 Td
+(\(e.g.) Tj
+ET
+BT
+/F0 11 Tf
+230.857 118.206 Td
+(rmmod) Tj
+ET
+BT
+/F0 11 Tf
+265.386 118.206 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+301.730 118.206 Td
+(under) Tj
+ET
+BT
+/F0 11 Tf
+329.527 118.206 Td
+(Linux\)) Tj
+ET
+BT
+/F0 11 Tf
+362.219 118.206 Td
+(or) Tj
+ET
+BT
+/F0 11 Tf
+374.132 118.206 Td
+(disable) Tj
+ET
+BT
+/F0 11 Tf
+408.045 118.206 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+424.237 118.206 Td
+(driver) Tj
+ET
+BT
+/F0 11 Tf
+453.255 118.206 Td
+(when) Tj
+ET
+BT
+/F0 11 Tf
+479.831 118.206 Td
+(compiling) Tj
+ET
+BT
+/F0 11 Tf
+527.197 118.206 Td
+(a) Tj
+ET
+BT
+/F0 11 Tf
+68.024 102.817 Td
+(new) Tj
+ET
+BT
+/F0 11 Tf
+89.100 102.817 Td
+(kernel.) Tj
+ET
+BT
+/F0 11 Tf
+122.089 102.817 Td
+(For) Tj
+ET
+BT
+/F0 11 Tf
+140.118 102.817 Td
+(Linux,) Tj
+ET
+BT
+/F0 11 Tf
+171.897 102.817 Td
+(your) Tj
+ET
+BT
+/F0 11 Tf
+194.810 102.817 Td
+(kernel) Tj
+ET
+BT
+/F0 11 Tf
+225.049 102.817 Td
+(needs) Tj
+ET
+BT
+/F0 11 Tf
+252.846 102.817 Td
+(support) Tj
+ET
+BT
+/F0 11 Tf
+288.596 102.817 Td
+(for) Tj
+ET
+BT
+/F0 11 Tf
+304.172 102.817 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+320.364 102.817 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+344.509 102.817 Td
+(filesystem) Tj
+ET
+BT
+/F0 11 Tf
+392.480 102.817 Td
+(\(usbfs\).) Tj
+ET
+BT
+/F0 11 Tf
+428.527 102.817 Td
+(For) Tj
+ET
+BT
+/F0 11 Tf
+446.556 102.817 Td
+(kernels) Tj
+ET
+BT
+/F0 11 Tf
+481.074 102.817 Td
+(older) Tj
+ET
+BT
+/F0 11 Tf
+506.429 102.817 Td
+(than) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+68.024 739.233 Td
+(sane-usb\(5\)) Tj
+ET
+BT
+/F0 11 Tf
+232.980 739.233 Td
+(SANE) Tj
+ET
+BT
+/F0 11 Tf
+264.451 739.233 Td
+(Scanner) Tj
+ET
+BT
+/F0 11 Tf
+302.632 739.233 Td
+(Access) Tj
+ET
+BT
+/F0 11 Tf
+336.534 739.233 Td
+(Now) Tj
+ET
+BT
+/F0 11 Tf
+360.668 739.233 Td
+(Easy) Tj
+ET
+BT
+/F0 11 Tf
+492.943 739.233 Td
+(sane-usb\(5\)) Tj
+ET
+BT
+/F0 11 Tf
+281.842 36.245 Td
+(14) Tj
+ET
+BT
+/F0 11 Tf
+295.592 36.245 Td
+(Jul) Tj
+ET
+BT
+/F0 11 Tf
+311.179 36.245 Td
+(2008) Tj
+ET
+BT
+/F0 11 Tf
+492.943 36.245 Td
+(sane-usb\(5\)) Tj
+ET
+endstream
+endobj
+8 0 obj
+16029
+endobj
+9 0 obj
+<<
+/ProcSet [/PDF /Text]
+/Font <<
+/F0 3 0 R
+/F1 4 0 R
+/F2 5 0 R
+/F3 6 0 R
+>>
+>>
+endobj
+10 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/Resources 9 0 R
+/Contents 7 0 R
+>>
+endobj
+11 0 obj
+<<
+/Length 12 0 R
+>>
+stream
+BT
+/F0 11 Tf
+68.024 702.988 Td
+(2.4.19,) Tj
+ET
+BT
+/F0 11 Tf
+101.024 702.988 Td
+(replace) Tj
+ET
+BT
+/F0 11 Tf
+135.531 702.988 Td
+("usbfs") Tj
+ET
+BT
+/F0 11 Tf
+170.478 702.988 Td
+(with) Tj
+ET
+BT
+/F0 11 Tf
+192.786 702.988 Td
+("usbdevfs") Tj
+ET
+BT
+/F0 11 Tf
+243.617 702.988 Td
+(because) Tj
+ET
+BT
+/F0 11 Tf
+281.182 702.988 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+297.374 702.988 Td
+(name) Tj
+ET
+BT
+/F0 11 Tf
+323.950 702.988 Td
+(has) Tj
+ET
+BT
+/F0 11 Tf
+341.363 702.988 Td
+(changed.) Tj
+ET
+BT
+/F0 11 Tf
+383.515 702.988 Td
+(This) Tj
+ET
+BT
+/F0 11 Tf
+405.823 702.988 Td
+(filesystem) Tj
+ET
+BT
+/F0 11 Tf
+453.794 702.988 Td
+(must) Tj
+ET
+BT
+/F0 11 Tf
+477.939 702.988 Td
+(be) Tj
+ET
+BT
+/F0 11 Tf
+491.073 702.988 Td
+(mounted.) Tj
+ET
+BT
+/F0 11 Tf
+68.024 687.599 Td
+(That's) Tj
+ET
+BT
+/F0 11 Tf
+98.879 687.599 Td
+(done) Tj
+ET
+BT
+/F0 11 Tf
+123.013 687.599 Td
+(automatically) Tj
+ET
+BT
+/F0 11 Tf
+185.647 687.599 Td
+(at) Tj
+ET
+BT
+/F0 11 Tf
+196.339 687.599 Td
+(boot) Tj
+ET
+BT
+/F0 11 Tf
+218.647 687.599 Td
+(time,) Tj
+ET
+BT
+/F0 11 Tf
+243.705 687.599 Td
+(if) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+253.176 687.599 Td
+(/etc/fstab) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+296.263 687.599 Td
+(contains) Tj
+ET
+BT
+/F0 11 Tf
+335.676 687.599 Td
+(a) Tj
+ET
+BT
+/F0 11 Tf
+343.310 687.599 Td
+(line) Tj
+ET
+BT
+/F0 11 Tf
+362.560 687.599 Td
+(like) Tj
+ET
+BT
+/F0 11 Tf
+381.810 687.599 Td
+(this:) Tj
+ET
+BT
+/F0 11 Tf
+87.274 656.821 Td
+(none) Tj
+ET
+BT
+/F0 11 Tf
+111.408 656.821 Td
+(/proc/bus/usb) Tj
+ET
+BT
+/F0 11 Tf
+173.437 656.821 Td
+(usbfs) Tj
+ET
+BT
+/F0 11 Tf
+199.408 656.821 Td
+(defaults) Tj
+ET
+BT
+/F0 11 Tf
+239.734 656.821 Td
+(0) Tj
+ET
+BT
+/F0 11 Tf
+250.734 656.821 Td
+(0) Tj
+ET
+BT
+/F0 11 Tf
+68.024 626.043 Td
+(The) Tj
+ET
+BT
+/F0 11 Tf
+87.879 626.043 Td
+(permissions) Tj
+ET
+BT
+/F0 11 Tf
+143.187 626.043 Td
+(for) Tj
+ET
+BT
+/F0 11 Tf
+158.763 626.043 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+174.955 626.043 Td
+(device) Tj
+ET
+BT
+/F0 11 Tf
+206.415 626.043 Td
+(files) Tj
+ET
+BT
+/F0 11 Tf
+228.107 626.043 Td
+(used) Tj
+ET
+BT
+/F0 11 Tf
+251.020 626.043 Td
+(by) Tj
+ET
+BT
+/F0 11 Tf
+264.770 626.043 Td
+(libusb) Tj
+ET
+BT
+/F0 11 Tf
+294.415 626.043 Td
+(must) Tj
+ET
+BT
+/F0 11 Tf
+318.560 626.043 Td
+(be) Tj
+ET
+BT
+/F0 11 Tf
+331.694 626.043 Td
+(adjusted) Tj
+ET
+BT
+/F0 11 Tf
+371.107 626.043 Td
+(for) Tj
+ET
+BT
+/F0 11 Tf
+386.683 626.043 Td
+(user) Tj
+ET
+BT
+/F0 11 Tf
+407.759 626.043 Td
+(access.) Tj
+ET
+BT
+/F0 11 Tf
+441.353 626.043 Td
+(Otherwise) Tj
+ET
+BT
+/F0 11 Tf
+489.313 626.043 Td
+(only) Tj
+ET
+BT
+/F0 11 Tf
+511.621 626.043 Td
+(root) Tj
+ET
+BT
+/F0 11 Tf
+68.024 610.654 Td
+(can) Tj
+ET
+BT
+/F0 11 Tf
+86.042 610.654 Td
+(use) Tj
+ET
+BT
+/F0 11 Tf
+103.455 610.654 Td
+(SANE) Tj
+ET
+BT
+/F0 11 Tf
+134.926 610.654 Td
+(devices.) Tj
+ET
+BT
+/F0 11 Tf
+173.415 610.654 Td
+(For) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+191.444 610.654 Td
+(Linux) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+216.502 610.654 Td
+(,) Tj
+ET
+BT
+/F0 11 Tf
+222.002 610.654 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+238.194 610.654 Td
+(devices) Tj
+ET
+BT
+/F0 11 Tf
+273.933 610.654 Td
+(are) Tj
+ET
+BT
+/F0 11 Tf
+290.114 610.654 Td
+(located) Tj
+ET
+BT
+/F0 11 Tf
+324.632 610.654 Td
+(in) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+335.940 610.654 Td
+(/proc/bus/usb/) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+401.643 610.654 Td
+(or) Tj
+ET
+BT
+/F0 11 Tf
+413.556 610.654 Td
+(in) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+424.864 610.654 Td
+(/dev/bus/usb) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+479.864 610.654 Td
+(,) Tj
+ET
+BT
+/F0 11 Tf
+485.364 610.654 Td
+(if) Tj
+ET
+BT
+/F0 11 Tf
+494.835 610.654 Td
+(you) Tj
+ET
+BT
+/F0 11 Tf
+514.085 610.654 Td
+(use) Tj
+ET
+BT
+/F0 11 Tf
+68.024 595.265 Td
+(udev.) Tj
+ET
+BT
+/F0 11 Tf
+94.908 595.265 Td
+(There) Tj
+ET
+BT
+/F0 11 Tf
+123.310 595.265 Td
+(are) Tj
+ET
+BT
+/F0 11 Tf
+139.491 595.265 Td
+(directories) Tj
+ET
+BT
+/F0 11 Tf
+188.672 595.265 Td
+(named) Tj
+ET
+BT
+/F0 11 Tf
+220.748 595.265 Td
+(e.g.) Tj
+ET
+BT
+/F0 11 Tf
+239.382 595.265 Td
+("001") Tj
+ET
+BT
+/F0 11 Tf
+267.608 595.265 Td
+(\(the) Tj
+ET
+BT
+/F0 11 Tf
+287.463 595.265 Td
+(bus) Tj
+ET
+BT
+/F0 11 Tf
+305.492 595.265 Td
+(name\)) Tj
+ET
+BT
+/F0 11 Tf
+335.731 595.265 Td
+(containing) Tj
+ET
+BT
+/F0 11 Tf
+384.923 595.265 Td
+(files) Tj
+ET
+BT
+/F0 11 Tf
+406.615 595.265 Td
+("001",) Tj
+ET
+BT
+/F0 11 Tf
+437.591 595.265 Td
+("002") Tj
+ET
+BT
+/F0 11 Tf
+465.817 595.265 Td
+(etc.) Tj
+ET
+BT
+/F0 11 Tf
+484.143 595.265 Td
+(\(the) Tj
+ET
+BT
+/F0 11 Tf
+503.998 595.265 Td
+(device) Tj
+ET
+BT
+/F0 11 Tf
+68.024 579.876 Td
+(files\).) Tj
+ET
+BT
+/F0 11 Tf
+96.129 579.876 Td
+(The) Tj
+ET
+BT
+/F0 11 Tf
+115.984 579.876 Td
+(right) Tj
+ET
+BT
+/F0 11 Tf
+139.513 579.876 Td
+(device) Tj
+ET
+BT
+/F0 11 Tf
+170.973 579.876 Td
+(files) Tj
+ET
+BT
+/F0 11 Tf
+192.665 579.876 Td
+(can) Tj
+ET
+BT
+/F0 11 Tf
+210.683 579.876 Td
+(be) Tj
+ET
+BT
+/F0 11 Tf
+223.817 579.876 Td
+(found) Tj
+ET
+BT
+/F0 11 Tf
+252.230 579.876 Td
+(out) Tj
+ET
+BT
+/F0 11 Tf
+269.038 579.876 Td
+(by) Tj
+ET
+BT
+/F0 11 Tf
+282.788 579.876 Td
+(running:) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+322.817 579.876 Td
+(scanimage) Tj
+ET
+BT
+/F2 11 Tf
+372.614 579.876 Td
+(-L:) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+388.806 579.876 Td
+(as) Tj
+ET
+BT
+/F0 11 Tf
+400.719 579.876 Td
+(root.) Tj
+ET
+BT
+/F0 11 Tf
+423.940 579.876 Td
+(Setting) Tj
+ET
+BT
+/F0 11 Tf
+457.864 579.876 Td
+(permissions) Tj
+ET
+BT
+/F0 11 Tf
+513.172 579.876 Td
+(with) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+68.024 564.487 Td
+(chmod) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+99.803 564.487 Td
+(\(1\)) Tj
+ET
+BT
+/F0 11 Tf
+115.379 564.487 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+125.466 564.487 Td
+(not) Tj
+ET
+BT
+/F0 11 Tf
+142.274 564.487 Td
+(permanent,) Tj
+ET
+BT
+/F0 11 Tf
+194.205 564.487 Td
+(however.) Tj
+ET
+BT
+/F0 11 Tf
+237.578 564.487 Td
+(They) Tj
+ET
+BT
+/F0 11 Tf
+262.933 564.487 Td
+(will) Tj
+ET
+BT
+/F0 11 Tf
+282.799 564.487 Td
+(be) Tj
+ET
+BT
+/F0 11 Tf
+295.933 564.487 Td
+(reset) Tj
+ET
+BT
+/F0 11 Tf
+319.451 564.487 Td
+(after) Tj
+ET
+BT
+/F0 11 Tf
+342.353 564.487 Td
+(reboot) Tj
+ET
+BT
+/F0 11 Tf
+373.208 564.487 Td
+(or) Tj
+ET
+BT
+/F0 11 Tf
+385.121 564.487 Td
+(replugging) Tj
+ET
+BT
+/F0 11 Tf
+435.534 564.487 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+451.726 564.487 Td
+(scanner.) Tj
+ET
+BT
+/F0 11 Tf
+68.024 533.709 Td
+(Usually) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+104.995 533.709 Td
+(udev) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+127.611 533.709 Td
+(\(7\)) Tj
+ET
+BT
+/F0 11 Tf
+143.187 533.709 Td
+(or) Tj
+ET
+BT
+/F0 11 Tf
+155.100 533.709 Td
+(for) Tj
+ET
+BT
+/F0 11 Tf
+170.676 533.709 Td
+(older) Tj
+ET
+BT
+/F0 11 Tf
+196.031 533.709 Td
+(distributions) Tj
+ET
+BT
+/F0 11 Tf
+253.792 533.709 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+269.984 533.709 Td
+(hotplug) Tj
+ET
+BT
+/F0 11 Tf
+306.350 533.709 Td
+(utilities) Tj
+ET
+BT
+/F0 11 Tf
+342.111 533.709 Td
+(are) Tj
+ET
+BT
+/F0 11 Tf
+358.292 533.709 Td
+(used,) Tj
+ET
+BT
+/F0 11 Tf
+383.955 533.709 Td
+(which) Tj
+ET
+BT
+/F0 11 Tf
+413.589 533.709 Td
+(support) Tj
+ET
+BT
+/F0 11 Tf
+449.339 533.709 Td
+(dynamic) Tj
+ET
+BT
+/F0 11 Tf
+489.973 533.709 Td
+(setting) Tj
+ET
+BT
+/F0 11 Tf
+522.060 533.709 Td
+(of) Tj
+ET
+BT
+/F0 11 Tf
+68.024 518.320 Td
+(access) Tj
+ET
+BT
+/F0 11 Tf
+98.868 518.320 Td
+(permissions.) Tj
+ET
+BT
+/F0 11 Tf
+156.926 518.320 Td
+(SANE) Tj
+ET
+BT
+/F0 11 Tf
+188.397 518.320 Td
+(comes) Tj
+ET
+BT
+/F0 11 Tf
+219.252 518.320 Td
+(with) Tj
+ET
+BT
+/F0 11 Tf
+241.560 518.320 Td
+(udev) Tj
+ET
+BT
+/F0 11 Tf
+265.694 518.320 Td
+(and) Tj
+ET
+BT
+/F0 11 Tf
+284.328 518.320 Td
+(hotplug) Tj
+ET
+BT
+/F0 11 Tf
+320.694 518.320 Td
+(scripts) Tj
+ET
+BT
+/F0 11 Tf
+352.165 518.320 Td
+(in) Tj
+ET
+BT
+/F0 11 Tf
+363.473 518.320 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+379.665 518.320 Td
+(directory) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+422.125 518.320 Td
+(tools/udev) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+470.096 518.320 Td
+(and) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+68.024 502.931 Td
+(tools/hotplug) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+126.093 502.931 Td
+(.) Tj
+ET
+BT
+/F0 11 Tf
+134.343 502.931 Td
+(They) Tj
+ET
+BT
+/F0 11 Tf
+159.698 502.931 Td
+(can) Tj
+ET
+BT
+/F0 11 Tf
+177.716 502.931 Td
+(be) Tj
+ET
+BT
+/F0 11 Tf
+190.850 502.931 Td
+(used) Tj
+ET
+BT
+/F0 11 Tf
+213.763 502.931 Td
+(for) Tj
+ET
+BT
+/F0 11 Tf
+229.339 502.931 Td
+(setting) Tj
+ET
+BT
+/F0 11 Tf
+261.426 502.931 Td
+(permissions,) Tj
+ET
+BT
+/F0 11 Tf
+319.484 502.931 Td
+(see) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+68.024 487.542 Td
+(/opt/homebrew/Cellar/sane-backends/1.4.0_2/share/doc/sane-backends/README.linux) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+455.125 487.542 Td
+(,) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+460.625 487.542 Td
+(tools/README) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+68.024 472.153 Td
+(and) Tj
+ET
+BT
+/F0 11 Tf
+86.658 472.153 Td
+(the) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+102.850 472.153 Td
+(README) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+149.589 472.153 Td
+(in) Tj
+ET
+BT
+/F0 11 Tf
+160.897 472.153 Td
+(the) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+177.089 472.153 Td
+(tools/hotplug) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+237.908 472.153 Td
+(directory) Tj
+ET
+BT
+/F0 11 Tf
+280.368 472.153 Td
+(for) Tj
+ET
+BT
+/F0 11 Tf
+295.944 472.153 Td
+(more) Tj
+ET
+BT
+/F0 11 Tf
+321.299 472.153 Td
+(details.) Tj
+ET
+BT
+/F0 11 Tf
+68.024 441.375 Td
+(For) Tj
+ET
+BT
+/F0 11 Tf
+86.053 441.375 Td
+(the) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+102.245 441.375 Td
+(BSDs) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+127.919 441.375 Td
+(,) Tj
+ET
+BT
+/F0 11 Tf
+133.419 441.375 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+149.611 441.375 Td
+(device) Tj
+ET
+BT
+/F0 11 Tf
+181.071 441.375 Td
+(files) Tj
+ET
+BT
+/F0 11 Tf
+202.763 441.375 Td
+(used) Tj
+ET
+BT
+/F0 11 Tf
+225.676 441.375 Td
+(by) Tj
+ET
+BT
+/F0 11 Tf
+239.426 441.375 Td
+(libusb) Tj
+ET
+BT
+/F0 11 Tf
+269.071 441.375 Td
+(are) Tj
+ET
+BT
+/F0 11 Tf
+285.252 441.375 Td
+(named) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+317.328 441.375 Td
+(/dev/ugen*) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+365.596 441.375 Td
+(.) Tj
+ET
+BT
+/F0 11 Tf
+373.846 441.375 Td
+(Use) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+393.701 441.375 Td
+(chmod) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+425.480 441.375 Td
+(\(1\)) Tj
+ET
+BT
+/F0 11 Tf
+441.056 441.375 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+452.364 441.375 Td
+(apply) Tj
+ET
+BT
+/F0 11 Tf
+479.556 441.375 Td
+(appropriate) Tj
+ET
+BT
+/F0 11 Tf
+68.024 425.986 Td
+(permissions.) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+68.024 379.819 Td
+(SANE) Tj
+ET
+BT
+/F1 11 Tf
+100.111 379.819 Td
+(ISSUES) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+68.024 364.430 Td
+(This) Tj
+ET
+BT
+/F0 11 Tf
+90.332 364.430 Td
+(section) Tj
+ET
+BT
+/F0 11 Tf
+124.245 364.430 Td
+(assumes) Tj
+ET
+BT
+/F0 11 Tf
+163.658 364.430 Td
+(that) Tj
+ET
+BT
+/F0 11 Tf
+182.908 364.430 Td
+(your) Tj
+ET
+BT
+/F0 11 Tf
+205.821 364.430 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+242.165 364.430 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+252.252 364.430 Td
+(detected) Tj
+ET
+BT
+/F0 11 Tf
+291.654 364.430 Td
+(by) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+305.404 364.430 Td
+(sane-find-scanner) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+389.125 364.430 Td
+(\(1\).) Tj
+ET
+BT
+/F0 11 Tf
+410.201 364.430 Td
+(It) Tj
+ET
+BT
+/F0 11 Tf
+419.672 364.430 Td
+(doesn't) Tj
+ET
+BT
+/F0 11 Tf
+454.806 364.430 Td
+(make) Tj
+ET
+BT
+/F0 11 Tf
+481.382 364.430 Td
+(sense) Tj
+ET
+BT
+/F0 11 Tf
+507.958 364.430 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+519.266 364.430 Td
+(go) Tj
+ET
+BT
+/F0 11 Tf
+533.016 364.430 Td
+(on,) Tj
+ET
+BT
+/F0 11 Tf
+68.024 349.041 Td
+(if) Tj
+ET
+BT
+/F0 11 Tf
+77.495 349.041 Td
+(this) Tj
+ET
+BT
+/F0 11 Tf
+96.140 349.041 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+106.227 349.041 Td
+(not) Tj
+ET
+BT
+/F0 11 Tf
+123.035 349.041 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+139.227 349.041 Td
+(case.) Tj
+ET
+BT
+/F0 11 Tf
+163.658 349.041 Td
+(While) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+193.292 349.041 Td
+(sane-find-scanner) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+277.013 349.041 Td
+(\(1\)) Tj
+ET
+BT
+/F0 11 Tf
+292.589 349.041 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+302.676 349.041 Td
+(able) Tj
+ET
+BT
+/F0 11 Tf
+323.752 349.041 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+335.060 349.041 Td
+(detect) Tj
+ET
+BT
+/F0 11 Tf
+364.078 349.041 Td
+(any) Tj
+ET
+BT
+/F0 11 Tf
+382.712 349.041 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+406.857 349.041 Td
+(scanner,) Tj
+ET
+BT
+/F0 11 Tf
+445.951 349.041 Td
+(actual) Tj
+ET
+BT
+/F0 11 Tf
+474.969 349.041 Td
+(scanning) Tj
+ET
+BT
+/F0 11 Tf
+516.824 349.041 Td
+(will) Tj
+ET
+BT
+/F0 11 Tf
+68.024 333.652 Td
+(only) Tj
+ET
+BT
+/F0 11 Tf
+90.332 333.652 Td
+(work) Tj
+ET
+BT
+/F0 11 Tf
+115.687 333.652 Td
+(if) Tj
+ET
+BT
+/F0 11 Tf
+125.158 333.652 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+141.350 333.652 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+177.694 333.652 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+187.781 333.652 Td
+(supported) Tj
+ET
+BT
+/F0 11 Tf
+233.915 333.652 Td
+(by) Tj
+ET
+BT
+/F0 11 Tf
+247.665 333.652 Td
+(a) Tj
+ET
+BT
+/F0 11 Tf
+255.299 333.652 Td
+(SANE) Tj
+ET
+BT
+/F0 11 Tf
+286.770 333.652 Td
+(backend.) Tj
+ET
+BT
+/F0 11 Tf
+328.922 333.652 Td
+(Information) Tj
+ET
+BT
+/F0 11 Tf
+384.219 333.652 Td
+(on) Tj
+ET
+BT
+/F0 11 Tf
+397.969 333.652 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+414.161 333.652 Td
+(level) Tj
+ET
+BT
+/F0 11 Tf
+438.295 333.652 Td
+(of) Tj
+ET
+BT
+/F0 11 Tf
+450.208 333.652 Td
+(support) Tj
+ET
+BT
+/F0 11 Tf
+485.958 333.652 Td
+(can) Tj
+ET
+BT
+/F0 11 Tf
+503.976 333.652 Td
+(be) Tj
+ET
+BT
+/F0 11 Tf
+517.110 333.652 Td
+(found) Tj
+ET
+BT
+/F0 11 Tf
+68.024 318.263 Td
+(on) Tj
+ET
+BT
+/F0 11 Tf
+81.774 318.263 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+97.966 318.263 Td
+(SANE) Tj
+ET
+BT
+/F0 11 Tf
+129.437 318.263 Td
+(webpage) Tj
+ET
+BT
+/F0 11 Tf
+171.281 318.263 Td
+(\() Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+174.944 318.263 Td
+(http://www.sane-project.org/) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+302.676 318.263 Td
+(\),) Tj
+ET
+BT
+/F0 11 Tf
+311.839 318.263 Td
+(and) Tj
+ET
+BT
+/F0 11 Tf
+330.473 318.263 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+346.665 318.263 Td
+(individual) Tj
+ET
+BT
+/F0 11 Tf
+394.031 318.263 Td
+(backend) Tj
+ET
+BT
+/F0 11 Tf
+433.433 318.263 Td
+(manpages.) Tj
+ET
+BT
+/F0 11 Tf
+68.024 287.485 Td
+(Most) Tj
+ET
+BT
+/F0 11 Tf
+93.390 287.485 Td
+(backends) Tj
+ET
+BT
+/F0 11 Tf
+137.071 287.485 Td
+(can) Tj
+ET
+BT
+/F0 11 Tf
+155.089 287.485 Td
+(detect) Tj
+ET
+BT
+/F0 11 Tf
+184.107 287.485 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+208.252 287.485 Td
+(scanners) Tj
+ET
+BT
+/F0 11 Tf
+248.875 287.485 Td
+(automatically) Tj
+ET
+BT
+/F0 11 Tf
+311.509 287.485 Td
+(using) Tj
+ET
+BT
+/F0 11 Tf
+338.096 287.485 Td
+("usb") Tj
+ET
+BT
+/F0 11 Tf
+365.101 287.485 Td
+(configuration) Tj
+ET
+BT
+/F0 11 Tf
+427.119 287.485 Td
+(file) Tj
+ET
+BT
+/F0 11 Tf
+444.532 287.485 Td
+(lines.) Tj
+ET
+BT
+/F0 11 Tf
+470.811 287.485 Td
+(This) Tj
+ET
+BT
+/F0 11 Tf
+493.119 287.485 Td
+(method) Tj
+ET
+BT
+/F0 11 Tf
+68.024 272.096 Td
+(allows) Tj
+ET
+BT
+/F0 11 Tf
+99.495 272.096 Td
+(one) Tj
+ET
+BT
+/F0 11 Tf
+118.129 272.096 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+129.437 272.096 Td
+(identify) Tj
+ET
+BT
+/F0 11 Tf
+166.408 272.096 Td
+(scanners) Tj
+ET
+BT
+/F0 11 Tf
+207.031 272.096 Td
+(by) Tj
+ET
+BT
+/F0 11 Tf
+220.781 272.096 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+236.973 272.096 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+261.118 272.096 Td
+(vendor) Tj
+ET
+BT
+/F0 11 Tf
+294.415 272.096 Td
+(and) Tj
+ET
+BT
+/F0 11 Tf
+313.049 272.096 Td
+(product) Tj
+ET
+BT
+/F0 11 Tf
+349.404 272.096 Td
+(numbers.) Tj
+ET
+BT
+/F0 11 Tf
+395.538 272.096 Td
+(The) Tj
+ET
+BT
+/F0 11 Tf
+415.393 272.096 Td
+(syntax) Tj
+ET
+BT
+/F0 11 Tf
+446.864 272.096 Td
+(for) Tj
+ET
+BT
+/F0 11 Tf
+462.440 272.096 Td
+(specifying) Tj
+ET
+BT
+/F0 11 Tf
+511.016 272.096 Td
+(a) Tj
+ET
+BT
+/F0 11 Tf
+68.024 256.707 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+104.368 256.707 Td
+(this) Tj
+ET
+BT
+/F0 11 Tf
+123.013 256.707 Td
+(way) Tj
+ET
+BT
+/F0 11 Tf
+144.089 256.707 Td
+(is:) Tj
+ET
+BT
+/F0 11 Tf
+87.274 225.929 Td
+(usb) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+105.303 225.929 Td
+(VENDOR) Tj
+ET
+BT
+/F2 11 Tf
+151.437 225.929 Td
+(PRODUCT) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+68.024 195.151 Td
+(where) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+97.647 195.151 Td
+(VENDOR) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+143.781 195.151 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+153.868 195.151 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+170.060 195.151 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+194.205 195.151 Td
+(vendor) Tj
+ET
+BT
+/F0 11 Tf
+227.502 195.151 Td
+(id,) Tj
+ET
+BT
+/F0 11 Tf
+241.560 195.151 Td
+(and) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+260.194 195.151 Td
+(PRODUCT) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+313.665 195.151 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+323.752 195.151 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+339.944 195.151 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+364.089 195.151 Td
+(product) Tj
+ET
+BT
+/F0 11 Tf
+400.444 195.151 Td
+(id) Tj
+ET
+BT
+/F0 11 Tf
+411.752 195.151 Td
+(of) Tj
+ET
+BT
+/F0 11 Tf
+423.665 195.151 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+439.857 195.151 Td
+(scanner.) Tj
+ET
+BT
+/F0 11 Tf
+478.951 195.151 Td
+(Both) Tj
+ET
+BT
+/F0 11 Tf
+503.096 195.151 Td
+(ids) Tj
+ET
+BT
+/F0 11 Tf
+518.683 195.151 Td
+(are) Tj
+ET
+BT
+/F0 11 Tf
+68.024 179.762 Td
+(non-negative) Tj
+ET
+BT
+/F0 11 Tf
+128.205 179.762 Td
+(integer) Tj
+ET
+BT
+/F0 11 Tf
+161.502 179.762 Td
+(numbers) Tj
+ET
+BT
+/F0 11 Tf
+202.136 179.762 Td
+(in) Tj
+ET
+BT
+/F0 11 Tf
+213.444 179.762 Td
+(decimal) Tj
+ET
+BT
+/F0 11 Tf
+251.020 179.762 Td
+(or) Tj
+ET
+BT
+/F0 11 Tf
+262.933 179.762 Td
+(hexadecimal) Tj
+ET
+BT
+/F0 11 Tf
+321.277 179.762 Td
+(format.) Tj
+ET
+BT
+/F0 11 Tf
+356.103 179.762 Td
+(The) Tj
+ET
+BT
+/F0 11 Tf
+375.958 179.762 Td
+(correct) Tj
+ET
+BT
+/F0 11 Tf
+409.244 179.762 Td
+(values) Tj
+ET
+BT
+/F0 11 Tf
+440.099 179.762 Td
+(for) Tj
+ET
+BT
+/F0 11 Tf
+455.675 179.762 Td
+(these) Tj
+ET
+BT
+/F0 11 Tf
+481.030 179.762 Td
+(fields) Tj
+ET
+BT
+/F0 11 Tf
+508.222 179.762 Td
+(can) Tj
+ET
+BT
+/F0 11 Tf
+526.240 179.762 Td
+(be) Tj
+ET
+BT
+/F0 11 Tf
+68.024 164.373 Td
+(found) Tj
+ET
+BT
+/F0 11 Tf
+96.437 164.373 Td
+(by) Tj
+ET
+BT
+/F0 11 Tf
+110.187 164.373 Td
+(running) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+147.158 164.373 Td
+(sane-find-scanner) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+230.879 164.373 Td
+(\(1\),) Tj
+ET
+BT
+/F0 11 Tf
+249.205 164.373 Td
+(looking) Tj
+ET
+BT
+/F0 11 Tf
+285.571 164.373 Td
+(into) Tj
+ET
+BT
+/F0 11 Tf
+305.437 164.373 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+321.629 164.373 Td
+(syslog) Tj
+ET
+BT
+/F0 11 Tf
+352.495 164.373 Td
+(\(e.g.,) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+377.542 164.373 Td
+(/var/log/messages) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+456.984 164.373 Td
+(\)) Tj
+ET
+BT
+/F0 11 Tf
+463.397 164.373 Td
+(or) Tj
+ET
+BT
+/F0 11 Tf
+475.310 164.373 Td
+(under) Tj
+ET
+BT
+/F0 11 Tf
+503.107 164.373 Td
+(Linux) Tj
+ET
+BT
+/F0 11 Tf
+532.136 164.373 Td
+(by) Tj
+ET
+BT
+/F0 11 Tf
+68.024 148.984 Td
+(issuing) Tj
+ET
+BT
+/F0 11 Tf
+101.948 148.984 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+118.140 148.984 Td
+(command) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+164.274 148.984 Td
+(cat) Tj
+ET
+BT
+/F2 11 Tf
+180.466 148.984 Td
+(/proc/bus/usb/devices) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+275.792 148.984 Td
+(.) Tj
+ET
+BT
+/F0 11 Tf
+284.042 148.984 Td
+(This) Tj
+ET
+BT
+/F0 11 Tf
+306.350 148.984 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+316.437 148.984 Td
+(an) Tj
+ET
+BT
+/F0 11 Tf
+329.571 148.984 Td
+(example) Tj
+ET
+BT
+/F0 11 Tf
+369.589 148.984 Td
+(of) Tj
+ET
+BT
+/F0 11 Tf
+381.502 148.984 Td
+(a) Tj
+ET
+BT
+/F0 11 Tf
+389.136 148.984 Td
+(config) Tj
+ET
+BT
+/F0 11 Tf
+419.991 148.984 Td
+(file) Tj
+ET
+BT
+/F0 11 Tf
+437.404 148.984 Td
+(line:) Tj
+ET
+BT
+/F0 11 Tf
+87.274 118.206 Td
+(usb) Tj
+ET
+BT
+/F0 11 Tf
+105.303 118.206 Td
+(0x055f) Tj
+ET
+BT
+/F0 11 Tf
+139.216 118.206 Td
+(0x0006) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+68.024 739.233 Td
+(sane-usb\(5\)) Tj
+ET
+BT
+/F0 11 Tf
+232.980 739.233 Td
+(SANE) Tj
+ET
+BT
+/F0 11 Tf
+264.451 739.233 Td
+(Scanner) Tj
+ET
+BT
+/F0 11 Tf
+302.632 739.233 Td
+(Access) Tj
+ET
+BT
+/F0 11 Tf
+336.534 739.233 Td
+(Now) Tj
+ET
+BT
+/F0 11 Tf
+360.668 739.233 Td
+(Easy) Tj
+ET
+BT
+/F0 11 Tf
+492.943 739.233 Td
+(sane-usb\(5\)) Tj
+ET
+BT
+/F0 11 Tf
+281.842 36.245 Td
+(14) Tj
+ET
+BT
+/F0 11 Tf
+295.592 36.245 Td
+(Jul) Tj
+ET
+BT
+/F0 11 Tf
+311.179 36.245 Td
+(2008) Tj
+ET
+BT
+/F0 11 Tf
+492.943 36.245 Td
+(sane-usb\(5\)) Tj
+ET
+endstream
+endobj
+12 0 obj
+18477
+endobj
+13 0 obj
+<<
+/ProcSet [/PDF /Text]
+/Font <<
+/F0 3 0 R
+/F1 4 0 R
+/F2 5 0 R
+/F3 6 0 R
+>>
+>>
+endobj
+14 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/Resources 13 0 R
+/Contents 11 0 R
+>>
+endobj
+15 0 obj
+<<
+/Length 16 0 R
+>>
+stream
+BT
+/F0 11 Tf
+68.024 702.988 Td
+(would) Tj
+ET
+BT
+/F0 11 Tf
+98.274 702.988 Td
+(have) Tj
+ET
+BT
+/F0 11 Tf
+121.792 702.988 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+137.984 702.988 Td
+(effect) Tj
+ET
+BT
+/F0 11 Tf
+165.770 702.988 Td
+(that) Tj
+ET
+BT
+/F0 11 Tf
+185.020 702.988 Td
+(all) Tj
+ET
+BT
+/F0 11 Tf
+198.770 702.988 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+222.915 702.988 Td
+(devices) Tj
+ET
+BT
+/F0 11 Tf
+258.654 702.988 Td
+(in) Tj
+ET
+BT
+/F0 11 Tf
+269.962 702.988 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+286.154 702.988 Td
+(system) Tj
+ET
+BT
+/F0 11 Tf
+319.462 702.988 Td
+(with) Tj
+ET
+BT
+/F0 11 Tf
+341.770 702.988 Td
+(a) Tj
+ET
+BT
+/F0 11 Tf
+349.404 702.988 Td
+(vendor) Tj
+ET
+BT
+/F0 11 Tf
+382.701 702.988 Td
+(id) Tj
+ET
+BT
+/F0 11 Tf
+394.009 702.988 Td
+(of) Tj
+ET
+BT
+/F0 11 Tf
+405.922 702.988 Td
+(0x55f) Tj
+ET
+BT
+/F0 11 Tf
+434.335 702.988 Td
+(and) Tj
+ET
+BT
+/F0 11 Tf
+452.969 702.988 Td
+(a) Tj
+ET
+BT
+/F0 11 Tf
+460.603 702.988 Td
+(product) Tj
+ET
+BT
+/F0 11 Tf
+496.958 702.988 Td
+(id) Tj
+ET
+BT
+/F0 11 Tf
+508.266 702.988 Td
+(of) Tj
+ET
+BT
+/F0 11 Tf
+68.024 687.599 Td
+(0x0006) Tj
+ET
+BT
+/F0 11 Tf
+103.774 687.599 Td
+(would) Tj
+ET
+BT
+/F0 11 Tf
+134.024 687.599 Td
+(be) Tj
+ET
+BT
+/F0 11 Tf
+147.158 687.599 Td
+(probed) Tj
+ET
+BT
+/F0 11 Tf
+180.455 687.599 Td
+(and) Tj
+ET
+BT
+/F0 11 Tf
+199.089 687.599 Td
+(recognized) Tj
+ET
+BT
+/F0 11 Tf
+250.096 687.599 Td
+(by) Tj
+ET
+BT
+/F0 11 Tf
+263.846 687.599 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+280.038 687.599 Td
+(backend.) Tj
+ET
+BT
+/F0 11 Tf
+68.024 656.821 Td
+(If) Tj
+ET
+BT
+/F0 11 Tf
+78.100 656.821 Td
+(your) Tj
+ET
+BT
+/F0 11 Tf
+101.013 656.821 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+137.357 656.821 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+147.444 656.821 Td
+(not) Tj
+ET
+BT
+/F0 11 Tf
+164.252 656.821 Td
+(detected) Tj
+ET
+BT
+/F0 11 Tf
+203.654 656.821 Td
+(automatically,) Tj
+ET
+BT
+/F0 11 Tf
+269.038 656.821 Td
+(it) Tj
+ET
+BT
+/F0 11 Tf
+277.904 656.821 Td
+(may) Tj
+ET
+BT
+/F0 11 Tf
+299.596 656.821 Td
+(be) Tj
+ET
+BT
+/F0 11 Tf
+312.730 656.821 Td
+(necessary) Tj
+ET
+BT
+/F0 11 Tf
+358.237 656.821 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+369.545 656.821 Td
+(edit) Tj
+ET
+BT
+/F0 11 Tf
+388.795 656.821 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+404.987 656.821 Td
+(appropriate) Tj
+ET
+BT
+/F0 11 Tf
+457.831 656.821 Td
+(backend) Tj
+ET
+BT
+/F0 11 Tf
+68.024 641.432 Td
+(configuration) Tj
+ET
+BT
+/F0 11 Tf
+130.042 641.432 Td
+(file) Tj
+ET
+BT
+/F0 11 Tf
+147.455 641.432 Td
+(before) Tj
+ET
+BT
+/F0 11 Tf
+178.299 641.432 Td
+(using) Tj
+ET
+BT
+/F0 11 Tf
+204.886 641.432 Td
+(SANE) Tj
+ET
+BT
+/F0 11 Tf
+236.357 641.432 Td
+(for) Tj
+ET
+BT
+/F0 11 Tf
+251.933 641.432 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+268.125 641.432 Td
+(first) Tj
+ET
+BT
+/F0 11 Tf
+288.596 641.432 Td
+(time.) Tj
+ET
+BT
+/F0 11 Tf
+316.404 641.432 Td
+(For) Tj
+ET
+BT
+/F0 11 Tf
+334.433 641.432 Td
+(a) Tj
+ET
+BT
+/F0 11 Tf
+342.067 641.432 Td
+(detailed) Tj
+ET
+BT
+/F0 11 Tf
+379.643 641.432 Td
+(description) Tj
+ET
+BT
+/F0 11 Tf
+431.277 641.432 Td
+(of) Tj
+ET
+BT
+/F0 11 Tf
+443.190 641.432 Td
+(each) Tj
+ET
+BT
+/F0 11 Tf
+466.092 641.432 Td
+(backend's) Tj
+ET
+BT
+/F0 11 Tf
+68.024 626.043 Td
+(configuration) Tj
+ET
+BT
+/F0 11 Tf
+130.042 626.043 Td
+(file,) Tj
+ET
+BT
+/F0 11 Tf
+150.205 626.043 Td
+(please) Tj
+ET
+BT
+/F0 11 Tf
+180.444 626.043 Td
+(refer) Tj
+ET
+BT
+/F0 11 Tf
+203.951 626.043 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+215.259 626.043 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+231.451 626.043 Td
+(relevant) Tj
+ET
+BT
+/F0 11 Tf
+269.632 626.043 Td
+(backend) Tj
+ET
+BT
+/F0 11 Tf
+309.034 626.043 Td
+(manual) Tj
+ET
+BT
+/F0 11 Tf
+344.168 626.043 Td
+(page) Tj
+ET
+BT
+/F0 11 Tf
+367.686 626.043 Td
+(\(e.g.) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+392.733 626.043 Td
+(sane-mustek) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+451.396 626.043 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+456.896 626.043 Td
+(usb) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+473.407 626.043 Td
+(\(5\)) Tj
+ET
+BT
+/F0 11 Tf
+488.983 626.043 Td
+(for) Tj
+ET
+BT
+/F0 11 Tf
+504.559 626.043 Td
+(Mustek) Tj
+ET
+BT
+/F0 11 Tf
+68.024 610.654 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+92.169 610.654 Td
+(scanners\).) Tj
+ET
+BT
+/F0 11 Tf
+68.024 579.876 Td
+(Do) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+84.216 579.876 Td
+(not) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+102.245 579.876 Td
+(create) Tj
+ET
+BT
+/F0 11 Tf
+131.252 579.876 Td
+(a) Tj
+ET
+BT
+/F0 11 Tf
+138.886 579.876 Td
+(symlink) Tj
+ET
+BT
+/F0 11 Tf
+177.089 579.876 Td
+(from) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+201.223 579.876 Td
+(/dev/scanner) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+260.183 579.876 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+271.491 579.876 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+287.683 579.876 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+311.828 579.876 Td
+(device) Tj
+ET
+BT
+/F0 11 Tf
+343.288 579.876 Td
+(because) Tj
+ET
+BT
+/F0 11 Tf
+380.853 579.876 Td
+(this) Tj
+ET
+BT
+/F0 11 Tf
+399.498 579.876 Td
+(link) Tj
+ET
+BT
+/F0 11 Tf
+419.364 579.876 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+429.451 579.876 Td
+(used) Tj
+ET
+BT
+/F0 11 Tf
+452.364 579.876 Td
+(by) Tj
+ET
+BT
+/F0 11 Tf
+466.114 579.876 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+482.306 579.876 Td
+(SCSI) Tj
+ET
+BT
+/F0 11 Tf
+68.024 564.487 Td
+(backends.) Tj
+ET
+BT
+/F0 11 Tf
+114.455 564.487 Td
+(The) Tj
+ET
+BT
+/F0 11 Tf
+134.310 564.487 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+170.654 564.487 Td
+(may) Tj
+ET
+BT
+/F0 11 Tf
+192.346 564.487 Td
+(be) Tj
+ET
+BT
+/F0 11 Tf
+205.480 564.487 Td
+(confused) Tj
+ET
+BT
+/F0 11 Tf
+247.940 564.487 Td
+(if) Tj
+ET
+BT
+/F0 11 Tf
+257.411 564.487 Td
+(it) Tj
+ET
+BT
+/F0 11 Tf
+266.277 564.487 Td
+(receives) Tj
+ET
+BT
+/F0 11 Tf
+305.063 564.487 Td
+(SCSI) Tj
+ET
+BT
+/F0 11 Tf
+331.045 564.487 Td
+(commands.) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+68.024 518.320 Td
+(ENVIRONMENT) Tj
+ET
+BT
+/F1 11 Tf
+68.024 502.931 Td
+(SANE) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+97.361 502.931 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+102.861 502.931 Td
+(DEBUG) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+141.977 502.931 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+147.477 502.931 Td
+(SANEI) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+181.093 502.931 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+186.593 502.931 Td
+(USB) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+87.274 487.542 Td
+(If) Tj
+ET
+BT
+/F0 11 Tf
+97.350 487.542 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+113.542 487.542 Td
+(library) Tj
+ET
+BT
+/F0 11 Tf
+145.618 487.542 Td
+(was) Tj
+ET
+BT
+/F0 11 Tf
+165.473 487.542 Td
+(compiled) Tj
+ET
+BT
+/F0 11 Tf
+209.165 487.542 Td
+(with) Tj
+ET
+BT
+/F0 11 Tf
+231.473 487.542 Td
+(debug) Tj
+ET
+BT
+/F0 11 Tf
+261.107 487.542 Td
+(support) Tj
+ET
+BT
+/F0 11 Tf
+296.857 487.542 Td
+(enabled,) Tj
+ET
+BT
+/F0 11 Tf
+336.567 487.542 Td
+(this) Tj
+ET
+BT
+/F0 11 Tf
+355.212 487.542 Td
+(environment) Tj
+ET
+BT
+/F0 11 Tf
+413.567 487.542 Td
+(variable) Tj
+ET
+BT
+/F0 11 Tf
+451.748 487.542 Td
+(controls) Tj
+ET
+BT
+/F0 11 Tf
+489.940 487.542 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+506.132 487.542 Td
+(debug) Tj
+ET
+BT
+/F0 11 Tf
+87.274 472.153 Td
+(level) Tj
+ET
+BT
+/F0 11 Tf
+111.408 472.153 Td
+(for) Tj
+ET
+BT
+/F0 11 Tf
+126.984 472.153 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+143.176 472.153 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+167.321 472.153 Td
+(I/O) Tj
+ET
+BT
+/F0 11 Tf
+184.734 472.153 Td
+(subsystem.) Tj
+ET
+BT
+/F0 11 Tf
+238.821 472.153 Td
+(E.g.,) Tj
+ET
+BT
+/F0 11 Tf
+262.042 472.153 Td
+(a) Tj
+ET
+BT
+/F0 11 Tf
+269.676 472.153 Td
+(value) Tj
+ET
+BT
+/F0 11 Tf
+296.252 472.153 Td
+(of) Tj
+ET
+BT
+/F0 11 Tf
+308.165 472.153 Td
+(128) Tj
+ET
+BT
+/F0 11 Tf
+327.415 472.153 Td
+(requests) Tj
+ET
+BT
+/F0 11 Tf
+366.212 472.153 Td
+(all) Tj
+ET
+BT
+/F0 11 Tf
+379.962 472.153 Td
+(debug) Tj
+ET
+BT
+/F0 11 Tf
+409.596 472.153 Td
+(output) Tj
+ET
+BT
+/F0 11 Tf
+440.462 472.153 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+451.770 472.153 Td
+(be) Tj
+ET
+BT
+/F0 11 Tf
+464.904 472.153 Td
+(printed.) Tj
+ET
+BT
+/F0 11 Tf
+504.317 472.153 Td
+(Smaller) Tj
+ET
+BT
+/F0 11 Tf
+87.274 456.764 Td
+(levels) Tj
+ET
+BT
+/F0 11 Tf
+115.687 456.764 Td
+(reduce) Tj
+ET
+BT
+/F0 11 Tf
+147.752 456.764 Td
+(verbosity.) Tj
+ET
+BT
+/F0 11 Tf
+194.194 456.764 Td
+(Values) Tj
+ET
+BT
+/F0 11 Tf
+227.491 456.764 Td
+(greater) Tj
+ET
+BT
+/F0 11 Tf
+260.777 456.764 Td
+(than) Tj
+ET
+BT
+/F0 11 Tf
+282.469 456.764 Td
+(4) Tj
+ET
+BT
+/F0 11 Tf
+290.719 456.764 Td
+(enable) Tj
+ET
+BT
+/F0 11 Tf
+322.179 456.764 Td
+(libusb) Tj
+ET
+BT
+/F0 11 Tf
+351.824 456.764 Td
+(debugging) Tj
+ET
+BT
+/F0 11 Tf
+401.016 456.764 Td
+(\(if) Tj
+ET
+BT
+/F0 11 Tf
+414.150 456.764 Td
+(available\).) Tj
+ET
+BT
+/F0 11 Tf
+463.023 456.764 Td
+(Example:) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+507.936 456.764 Td
+(export) Tj
+ET
+BT
+/F2 11 Tf
+87.274 441.375 Td
+(SANE_DEBUG_SANEI_USB=4) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+230.351 441.375 Td
+(.) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+68.024 410.597 Td
+(SANE) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+97.361 410.597 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+102.861 410.597 Td
+(USB) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+124.256 410.597 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+129.756 410.597 Td
+(WORKAROUND) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+87.274 395.208 Td
+(If) Tj
+ET
+BT
+/F0 11 Tf
+97.350 395.208 Td
+(your) Tj
+ET
+BT
+/F0 11 Tf
+120.263 395.208 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+156.607 395.208 Td
+(does) Tj
+ET
+BT
+/F0 11 Tf
+179.520 395.208 Td
+(not) Tj
+ET
+BT
+/F0 11 Tf
+196.328 395.208 Td
+(work) Tj
+ET
+BT
+/F0 11 Tf
+221.683 395.208 Td
+(when) Tj
+ET
+BT
+/F0 11 Tf
+248.259 395.208 Td
+(plugged) Tj
+ET
+BT
+/F0 11 Tf
+286.451 395.208 Td
+(into) Tj
+ET
+BT
+/F0 11 Tf
+306.317 395.208 Td
+(a) Tj
+ET
+BT
+/F0 11 Tf
+313.951 395.208 Td
+(USB3) Tj
+ET
+BT
+/F0 11 Tf
+343.596 395.208 Td
+(port,) Tj
+ET
+BT
+/F0 11 Tf
+366.817 395.208 Td
+(try) Tj
+ET
+BT
+/F0 11 Tf
+381.788 395.208 Td
+(setting) Tj
+ET
+BT
+/F0 11 Tf
+413.875 395.208 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+430.067 395.208 Td
+(environment) Tj
+ET
+BT
+/F0 11 Tf
+488.422 395.208 Td
+(variable) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+87.274 379.819 Td
+(SANE) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+116.611 379.819 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+122.111 379.819 Td
+(USB) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+143.506 379.819 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+149.006 379.819 Td
+(WORKAROUND) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+236.082 379.819 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+247.390 379.819 Td
+(1.) Tj
+ET
+BT
+/F0 11 Tf
+258.390 379.819 Td
+(This) Tj
+ET
+BT
+/F0 11 Tf
+280.698 379.819 Td
+(may) Tj
+ET
+BT
+/F0 11 Tf
+302.390 379.819 Td
+(work) Tj
+ET
+BT
+/F0 11 Tf
+327.745 379.819 Td
+(around) Tj
+ET
+BT
+/F0 11 Tf
+361.042 379.819 Td
+(issues) Tj
+ET
+BT
+/F0 11 Tf
+390.071 379.819 Td
+(which) Tj
+ET
+BT
+/F0 11 Tf
+419.705 379.819 Td
+(happen) Tj
+ET
+BT
+/F0 11 Tf
+454.223 379.819 Td
+(with) Tj
+ET
+BT
+/F0 11 Tf
+476.531 379.819 Td
+(particular) Tj
+ET
+BT
+/F0 11 Tf
+87.274 364.430 Td
+(kernel) Tj
+ET
+BT
+/F0 11 Tf
+117.513 364.430 Td
+(versions.) Tj
+ET
+BT
+/F0 11 Tf
+159.676 364.430 Td
+(Example:) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+204.589 364.430 Td
+(export) Tj
+ET
+BT
+/F2 11 Tf
+235.444 364.430 Td
+(SANE_USB_WORKAROUND=1.) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+68.024 333.652 Td
+(SANE) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+97.361 333.652 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+102.861 333.652 Td
+(XEROX) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+142.582 333.652 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+148.082 333.652 Td
+(USB) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+169.477 333.652 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+174.977 333.652 Td
+(HALT) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+206.151 333.652 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+211.651 333.652 Td
+(WORKAROUND) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+87.274 318.263 Td
+(If) Tj
+ET
+BT
+/F0 11 Tf
+97.350 318.263 Td
+(your) Tj
+ET
+BT
+/F0 11 Tf
+120.263 318.263 Td
+(old) Tj
+ET
+BT
+/F0 11 Tf
+137.071 318.263 Td
+(\(pre-2010\)) Tj
+ET
+BT
+/F0 11 Tf
+186.857 318.263 Td
+(Xerox) Tj
+ET
+BT
+/F0 11 Tf
+217.096 318.263 Td
+(/) Tj
+ET
+BT
+/F0 11 Tf
+222.904 318.263 Td
+(Samsung) Tj
+ET
+BT
+/F0 11 Tf
+265.991 318.263 Td
+(/) Tj
+ET
+BT
+/F0 11 Tf
+271.799 318.263 Td
+(HP) Tj
+ET
+BT
+/F0 11 Tf
+288.607 318.263 Td
+(scanner) Tj
+ET
+BT
+/F0 11 Tf
+324.951 318.263 Td
+(is) Tj
+ET
+BT
+/F0 11 Tf
+335.038 318.263 Td
+(detected) Tj
+ET
+BT
+/F0 11 Tf
+374.440 318.263 Td
+(only) Tj
+ET
+BT
+/F0 11 Tf
+396.748 318.263 Td
+(once) Tj
+ET
+BT
+/F0 11 Tf
+420.266 318.263 Td
+(and) Tj
+ET
+BT
+/F0 11 Tf
+438.900 318.263 Td
+(subsequent) Tj
+ET
+BT
+/F0 11 Tf
+490.534 318.263 Td
+(usage) Tj
+ET
+BT
+/F0 11 Tf
+87.274 302.874 Td
+(requires) Tj
+ET
+BT
+/F0 11 Tf
+125.455 302.874 Td
+(replugging) Tj
+ET
+BT
+/F0 11 Tf
+175.868 302.874 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+192.060 302.874 Td
+(cable,) Tj
+ET
+BT
+/F0 11 Tf
+220.770 302.874 Td
+(try) Tj
+ET
+BT
+/F0 11 Tf
+235.741 302.874 Td
+(setting) Tj
+ET
+BT
+/F0 11 Tf
+267.828 302.874 Td
+(the) Tj
+ET
+BT
+/F0 11 Tf
+284.020 302.874 Td
+(environment) Tj
+ET
+BT
+/F0 11 Tf
+342.375 302.874 Td
+(variable) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+87.274 287.485 Td
+(SANE) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+116.611 287.485 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+122.111 287.485 Td
+(XEROX) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+161.832 287.485 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+167.332 287.485 Td
+(USB) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+188.727 287.485 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+194.227 287.485 Td
+(HALT) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+225.401 287.485 Td
+(_) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+230.901 287.485 Td
+(WORKAROUND) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+317.977 287.485 Td
+(to) Tj
+ET
+BT
+/F0 11 Tf
+329.285 287.485 Td
+(1.) Tj
+ET
+BT
+/F0 11 Tf
+340.285 287.485 Td
+(This) Tj
+ET
+BT
+/F0 11 Tf
+362.593 287.485 Td
+(may) Tj
+ET
+BT
+/F0 11 Tf
+384.285 287.485 Td
+(work) Tj
+ET
+BT
+/F0 11 Tf
+409.640 287.485 Td
+(around) Tj
+ET
+BT
+/F0 11 Tf
+442.937 287.485 Td
+(issues) Tj
+ET
+BT
+/F0 11 Tf
+471.966 287.485 Td
+(which) Tj
+ET
+BT
+/F0 11 Tf
+501.600 287.485 Td
+(happen) Tj
+ET
+BT
+/F0 11 Tf
+87.274 272.096 Td
+(with) Tj
+ET
+BT
+/F0 11 Tf
+109.582 272.096 Td
+(particular) Tj
+ET
+BT
+/F0 11 Tf
+154.484 272.096 Td
+(USB) Tj
+ET
+BT
+/F0 11 Tf
+178.629 272.096 Td
+(controllers.) Tj
+ET
+BT
+/F0 11 Tf
+231.176 272.096 Td
+(Example:) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+276.089 272.096 Td
+(export) Tj
+ET
+BT
+/F2 11 Tf
+306.944 272.096 Td
+(SANE_XEROX_USB_HALT_WORKAROUND=1.) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+68.024 225.929 Td
+(SEE) Tj
+ET
+BT
+/F1 11 Tf
+91.564 225.929 Td
+(ALSO) Tj
+ET
+BT
+/F1 11 Tf
+68.024 210.540 Td
+(sane) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+88.803 210.540 Td
+(\(7\),) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+107.129 210.540 Td
+(sane-find-scanner) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+190.850 210.540 Td
+(\(1\),) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+209.176 210.540 Td
+(sane-"backendname") Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+311.223 210.540 Td
+(\(5\),) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+329.549 210.540 Td
+(sane-scsi) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+370.491 210.540 Td
+(\(5\)) Tj
+ET
+/F1 11 Tf
+BT
+/F1 11 Tf
+68.024 164.373 Td
+(AUTHOR) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+68.024 148.984 Td
+(Henning) Tj
+ET
+BT
+/F0 11 Tf
+108.658 148.984 Td
+(Meier-Geinitz) Tj
+ET
+BT
+/F0 11 Tf
+173.723 148.984 Td
+(<) Tj
+ET
+/F2 11 Tf
+BT
+/F2 11 Tf
+179.927 148.984 Td
+(henning@meier-geinitz.de) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+296.670 148.984 Td
+(>) Tj
+ET
+/F0 11 Tf
+BT
+/F0 11 Tf
+68.024 739.233 Td
+(sane-usb\(5\)) Tj
+ET
+BT
+/F0 11 Tf
+232.980 739.233 Td
+(SANE) Tj
+ET
+BT
+/F0 11 Tf
+264.451 739.233 Td
+(Scanner) Tj
+ET
+BT
+/F0 11 Tf
+302.632 739.233 Td
+(Access) Tj
+ET
+BT
+/F0 11 Tf
+336.534 739.233 Td
+(Now) Tj
+ET
+BT
+/F0 11 Tf
+360.668 739.233 Td
+(Easy) Tj
+ET
+BT
+/F0 11 Tf
+492.943 739.233 Td
+(sane-usb\(5\)) Tj
+ET
+BT
+/F0 11 Tf
+281.842 36.245 Td
+(14) Tj
+ET
+BT
+/F0 11 Tf
+295.592 36.245 Td
+(Jul) Tj
+ET
+BT
+/F0 11 Tf
+311.179 36.245 Td
+(2008) Tj
+ET
+BT
+/F0 11 Tf
+492.943 36.245 Td
+(sane-usb\(5\)) Tj
+ET
+endstream
+endobj
+16 0 obj
+14497
+endobj
+17 0 obj
+<<
+/ProcSet [/PDF /Text]
+/Font <<
+/F0 3 0 R
+/F1 4 0 R
+/F2 5 0 R
+/F3 6 0 R
+>>
+>>
+endobj
+18 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/Resources 17 0 R
+/Contents 15 0 R
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/MediaBox [0 0 612 790]
+/Count 3
+/Kids [ 10 0 R 14 0 R 18 0 R]
+>>
+endobj
+19 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+xref
+0 20
+0000000000 65535 f 
+0000000009 00000 n 
+0000050125 00000 n 
+0000000030 00000 n 
+0000000112 00000 n 
+0000000193 00000 n 
+0000000276 00000 n 
+0000000363 00000 n 
+0000016444 00000 n 
+0000016465 00000 n 
+0000016560 00000 n 
+0000016641 00000 n 
+0000035172 00000 n 
+0000035194 00000 n 
+0000035290 00000 n 
+0000035373 00000 n 
+0000049924 00000 n 
+0000049946 00000 n 
+0000050042 00000 n 
+0000050222 00000 n 
+trailer
+<<
+/Size 20
+/Root 19 0 R
+/Info 1 0 R
+>>
+startxref
+50272
+%%EOF
