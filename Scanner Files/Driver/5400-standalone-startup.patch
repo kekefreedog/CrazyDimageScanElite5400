@@ -1,0 +1,167 @@
+--- a/backend/avision.c
++++ b/backend/avision.c
+@@ -2549,7 +2549,9 @@
+     /* Do not replay film movement if the USB acknowledgement was lost. */
+     if ((m_cmd[0] == AVISION_SCSI_SEND &&
+          (m_cmd[2] == AVISION_DATATYPECODE_FILM_HOLDER_SENSE ||
+-          m_cmd[2] == AVISION_DATATYPECODE_MINOLTA_FOCUS)) ||
++          m_cmd[2] == AVISION_DATATYPECODE_MINOLTA_FOCUS ||
++          m_cmd[2] == AVISION_DATATYPECODE_FIRMWARE_STATUS || m_cmd[2] == 0x92)) ||
++        (m_cmd[0] == AVISION_SCSI_READ && (m_cmd[2] == 0x66 || m_cmd[2] == 0x71)) ||
+         (m_cmd[0] == AVISION_SCSI_OBJECT_POSITION &&
+          m_cmd[1] == AVISION_SCSI_OP_GO_HOME))
+       retry = 2;  /* write_usb_cmd pre-decrements this counter */
+@@ -2615,8 +2617,9 @@
+       status = sanei_usb_write_bulk (av_con->usb_dn, &(m_src[i]), &count);
+ 
+       DBG (8, "wrote %lu bytes\n", (u_long) count);
+-      if (status == SANE_STATUS_GOOD) {
+-	i += count;
++      if (status == SANE_STATUS_GOOD && count > 0) {
++        if (count > src_size - i) return SANE_STATUS_IO_ERROR;
++        i += count;
+       }
+       else {
+ 	goto write_usb_cmd;
+@@ -2633,7 +2636,9 @@
+ 	DBG (8, "try to read %lu bytes\n", (u_long) count);
+         status = sanei_usb_read_bulk(av_con->usb_dn, &(m_dst[out_count]),
+ 				     &count);
+-	DBG (8, "read %lu bytes\n", (u_long) count);
++	if (status != SANE_STATUS_GOOD || count > *dst_size - out_count)
++          return SANE_STATUS_IO_ERROR;
++        DBG (8, "read %lu bytes\n", (u_long) count);
+ 
+ 	if (count == 1 && (*dst_size - out_count > 1)) {
+ 	  DBG (1, "Got 1 byte - status? (%d) Resending.\n", m_dst[out_count]);
+@@ -5519,6 +5524,7 @@
+ 
+     DBG (3, "get_calib_data: Got %ld bytes calibration data\n", (long)get_size);
+ 
++    if (!get_size || get_size > data_size) return SANE_STATUS_IO_ERROR;
+     data_size -= get_size;
+     calib_ptr += get_size;
+   }
+@@ -5641,14 +5647,14 @@
+ 	    if (status != SANE_STATUS_GOOD) {
+ 	      DBG (3, "set_calib_data: send_data failed (%s)\n",
+ 		   sane_strstatus (status));
+-	      /* not return immediately to free mem at the end */
++	      break;
+ 	    }
+ 	  } /* end for each channel */
+ 	free (conv_out_data);
+       } /* end else send calib data*/
+     }
+ 
+-  return SANE_STATUS_GOOD;
++  return status;
+ }
+ 
+ /* Sort data pixel by pixel and average first 2/3 of the data.
+@@ -5871,6 +5877,10 @@
+     return SANE_STATUS_GOOD;
+   }
+ 
++  if (is_minolta_5400 (s) &&
++      (!calib_format.lines || calib_format.pixel_per_line == 0 || calib_format.pixel_per_line > 5400 ||
++       (calib_format.bytes_per_channel != 1 && calib_format.bytes_per_channel != 2)))
++    return SANE_STATUS_IO_ERROR;
+   /* calculate calibration data size for read from scanner */
+   /* size = lines * bytes_per_channel * pixels_per_line * channel */
+   calib_bytes_per_line = calib_format.bytes_per_channel *
+@@ -8905,18 +8915,15 @@
+   return SANE_STATUS_GOOD;
+ }
+ 
+-/* Preflight for the FS-V4 launcher. Discovery has already identified the device.
+-   All three commands are queries. Close USB before the vendor app takes over. */
++#include "minolta_startup.c"
++
++/* Identify the firmware and holder before opening an imaging session. */
+ SANE_Status
+ sane_avision_minolta_startup_status (SANE_String_Const name, char revision[5],
+                                      SANE_Int *requested, SANE_Int *holder)
+ {
+   Avision_Device *dev;
+   Avision_Scanner probe = { 0 };
+-  uint8_t info[AVISION_INQUIRY_SIZE_V1] = { 0 };
+-  struct command_read cmd = { 0 };
+-  firmware_status fw = { 0 };
+-  size_t size = sizeof (fw);
+   SANE_Status status;
+ 
+   for (dev = first_dev; dev; dev = dev->next)
+@@ -8931,20 +8938,8 @@
+   status = avision_open (name, &probe.av_con, sense_handler, 0);
+   if (status != SANE_STATUS_GOOD)
+     return status;
+-  status = inquiry (probe.av_con, info, sizeof (info));
++  status = minolta_firmware_query (&probe, revision, requested);
+   if (status == SANE_STATUS_GOOD) {
+-    memcpy (revision, info + 32, 4);
+-    revision[4] = 0;
+-    cmd.opc = AVISION_SCSI_READ;
+-    cmd.datatypecode = AVISION_DATATYPECODE_FIRMWARE_STATUS;
+-    set_double (cmd.datatypequal, dev->data_dq);
+-    set_triple (cmd.transferlen, size);
+-    status = avision_cmd (&probe.av_con, &cmd, sizeof (cmd), 0, 0, &fw, &size);
+-    if (status == SANE_STATUS_GOOD && size != sizeof (fw))
+-      status = SANE_STATUS_IO_ERROR;
+-  }
+-  if (status == SANE_STATUS_GOOD) {
+-    *requested = fw.download_firmware;
+     status = minolta_sense_holder (&probe);
+     if (status == SANE_STATUS_GOOD)
+       *holder = dev->holder_type;
+@@ -9133,11 +9128,24 @@
+ 
+       compute_parameters (s);
+ 
++      if (is_minolta_5400 (s)) {
++        status = minolta_measure_reference (s);
++        if (status == SANE_STATUS_GOOD) status = minolta_confirm_empty (s);
++        if (status != SANE_STATUS_GOOD) {
++          sane_close (s);
++          *handle = NULL;
++          return status;
++        }
++      }
+       status = set_window (s);
+       if (status != SANE_STATUS_GOOD) {
+ 	DBG (1, "sane_open: set scan window command failed: %s\n",
+ 	     sane_strstatus (status));
+-	return status;
++	if (is_minolta_5400 (s)) {
++            sane_close (s);
++            *handle = NULL;
++          }
++          return status;
+       }
+ 
+       if (!(dev->hw->feature_type & AV_NO_CALIB))
+@@ -9146,15 +9154,21 @@
+ 	  if (status != SANE_STATUS_GOOD) {
+ 	    DBG (1, "sane_open: perform calibration failed: %s\n",
+ 		 sane_strstatus (status));
+-	    return status;
++	    if (is_minolta_5400 (s)) {
++            sane_close (s);
++            *handle = NULL;
++          }
++          return status;
+ 	  }
+ 	}
+ 
+       if (dev->scanner_type == AV_FILM) {
+-	status = object_position (s, AVISION_SCSI_OP_GO_HOME);
++	status = is_minolta_5400 (s) ? minolta_confirm_empty (s) : SANE_STATUS_GOOD;
++        if (status == SANE_STATUS_GOOD)
++          status = object_position (s, AVISION_SCSI_OP_GO_HOME);
+         if (is_minolta_5400 (s)) {
+           if (status == SANE_STATUS_GOOD)
+-            status = minolta_ready (s);
++            status = minolta_confirm_empty (s);
+           if (status != SANE_STATUS_GOOD) {
+             sane_close (s);
+             *handle = 0;

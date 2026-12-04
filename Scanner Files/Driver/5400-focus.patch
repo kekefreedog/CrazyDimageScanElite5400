@@ -1,0 +1,134 @@
+--- a/backend/avision.h
++++ b/backend/avision.h
+@@ -387,6 +387,7 @@
+   OPT_MISC_GROUP,
+   OPT_FRAME,             /* Film holder control */
+   OPT_EJECT_HOLDER,
++  OPT_FOCUS_POSITION,
+ 
+   OPT_POWER_SAVE_TIME,   /* set power save time to the scanner */
+ 
+@@ -931,6 +932,7 @@
+   AVISION_DATATYPECODE_SEND_NVRAM_DATA = 0x85,
+   AVISION_DATATYPECODE_FLASH_DATA = 0x86,
+   AVISION_DATATYPECODE_FILM_HOLDER_SENSE = 0x87,
++  AVISION_DATATYPECODE_MINOLTA_FOCUS = 0x88,
+   AVISION_DATATYPECODE_FIRMWARE_STATUS = 0x90,
+   AVISION_DATATYPECODE_ATTACH_TRUNCATE_TAIL = 0x95,
+   AVISION_DATATYPECODE_ATTACH_TRUNCATE_HEAD = 0x96,
+--- a/backend/avision.c
++++ b/backend/avision.c
+@@ -2547,7 +2547,8 @@
+ 
+     /* Do not replay film movement if the USB acknowledgement was lost. */
+     if ((m_cmd[0] == AVISION_SCSI_SEND &&
+-         m_cmd[2] == AVISION_DATATYPECODE_FILM_HOLDER_SENSE) ||
++         (m_cmd[2] == AVISION_DATATYPECODE_FILM_HOLDER_SENSE ||
++          m_cmd[2] == AVISION_DATATYPECODE_MINOLTA_FOCUS)) ||
+         (m_cmd[0] == AVISION_SCSI_OBJECT_POSITION &&
+          m_cmd[1] == AVISION_SCSI_OP_GO_HOME))
+       retry = 2;  /* write_usb_cmd pre-decrements this counter */
+@@ -4350,6 +4351,42 @@
+   return status;
+ }
+ 
++/* FS-V4 uses eight bytes of focus data with a signed-magnitude position.
++   Stay inside the working range used by the Minolta/VueScan film transport. */
++static const SANE_Range minolta_focus_range = { -150, 150, 1 };
++
++static SANE_Status
++minolta_set_focus (Avision_Scanner* s, SANE_Word position)
++{
++  struct command_send cmd = { 0 };
++  uint8_t data[8] = { 0 };
++  SANE_Status status;
++  if (!is_minolta_5400 (s) || s->duplex_rear_valid ||
++      position < minolta_focus_range.min || position > minolta_focus_range.max)
++    return SANE_STATUS_INVAL;
++  status = minolta_ready (s);
++  if (status != SANE_STATUS_GOOD)
++    return status;
++  status = get_frame_info (s);
++  if (status != SANE_STATUS_GOOD)
++    return status;
++  if ((s->hw->holder_type != 2 && s->hw->holder_type != 3) ||
++      s->hw->current_frame < 1 || s->hw->current_frame > s->hw->frame_range.max)
++    return SANE_STATUS_NO_DOCS;
++  cmd.opc = AVISION_SCSI_SEND;
++  cmd.datatypecode = AVISION_DATATYPECODE_MINOLTA_FOCUS;
++  set_triple (cmd.transferlen, sizeof (data));
++  set_double (data, position < 0 ? 0x8000 | -position : position);
++  status = avision_cmd (&s->av_con, &cmd, sizeof (cmd), data, sizeof (data), 0, 0);
++  if (status == SANE_STATUS_GOOD)
++    status = minolta_ready (s);
++  if (status == SANE_STATUS_GOOD)
++    s->val[OPT_FOCUS_POSITION].w = position;
++  else
++    s->transport_status = status;
++  return status;
++}
++
+ static SANE_Status
+ minolta_eject (Avision_Scanner* s)
+ {
+@@ -7498,6 +7535,16 @@
+   s->val[OPT_FRAME].w = dev->current_frame;
+   if (dev->scanner_type != AV_FILM)
+     s->opt[OPT_FRAME].cap |= SANE_CAP_INACTIVE;
++
++  s->opt[OPT_FOCUS_POSITION].name = "focus-position";
++  s->opt[OPT_FOCUS_POSITION].title = "Lens focus position";
++  s->opt[OPT_FOCUS_POSITION].desc = "Absolute optical focus position on the FS-V4.";
++  s->opt[OPT_FOCUS_POSITION].type = SANE_TYPE_INT;
++  s->opt[OPT_FOCUS_POSITION].cap = SANE_CAP_SOFT_SELECT | SANE_CAP_SOFT_DETECT;
++  s->opt[OPT_FOCUS_POSITION].constraint_type = SANE_CONSTRAINT_RANGE;
++  s->opt[OPT_FOCUS_POSITION].constraint.range = &minolta_focus_range;
++  if (!is_minolta_5400 (s))
++    s->opt[OPT_FOCUS_POSITION].cap |= SANE_CAP_INACTIVE;
+ 
+   s->opt[OPT_EJECT_HOLDER].name = "eject-holder";
+   s->opt[OPT_EJECT_HOLDER].title = "Eject film holder";
+@@ -8946,6 +8993,15 @@
+ 
+       if (dev->scanner_type == AV_FILM) {
+ 	status = object_position (s, AVISION_SCSI_OP_GO_HOME);
++        if (is_minolta_5400 (s)) {
++          if (status == SANE_STATUS_GOOD)
++            status = minolta_ready (s);
++          if (status != SANE_STATUS_GOOD) {
++            sane_close (s);
++            *handle = 0;
++            return status;
++          }
++        }
+ 	if (status != SANE_STATUS_GOOD)
+ 	  DBG (1, "reader_open: object position go-home failed!\n");
+       }
+@@ -9090,6 +9146,9 @@
+ 
+ 	  /* specially treated word options */
+ 
++	case OPT_FOCUS_POSITION:
++	  *(SANE_Word*) val = s->val[option].w;
++	  return SANE_STATUS_GOOD;
+ 	case OPT_FRAME:
+ 	  status = get_frame_info (s);
+ 	  *(SANE_Word*) val = s->val[option].w;
+@@ -9142,6 +9201,8 @@
+       if (!SANE_OPTION_IS_SETTABLE (cap))
+ 	return SANE_STATUS_INVAL;
+ 
++      if (option == OPT_FOCUS_POSITION)
++        return minolta_set_focus (s, *(SANE_Word*) val);
+       if (option == OPT_EJECT_HOLDER)
+         return minolta_eject (s);
+       status = constrain_value (s, option, val, info);
+@@ -9371,7 +9432,7 @@
+     }
+   }
+ 
+-  if (s->page > 0 && dev->inquiry_keeps_window) {
++  if (s->page > 0 && dev->inquiry_keeps_window && !is_minolta_5400 (s)) {
+      DBG (1, "sane_start: Optimized set_window away.\n");
+   }
+   else

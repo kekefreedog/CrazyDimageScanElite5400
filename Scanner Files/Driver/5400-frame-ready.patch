@@ -1,0 +1,70 @@
+--- a/backend/avision.c
++++ b/backend/avision.c
+@@ -4316,6 +4316,36 @@
+   return get_frame_info (s);
+ }
+ 
++/* Acknowledgement starts a move. Wait for readiness and the requested
++   physical frame before a lens command or capture. Poll only; never resend. */
++static SANE_Status
++minolta_wait_for_frame (Avision_Scanner* s, SANE_Word frame)
++{
++  SANE_Status status;
++  const int holder_type = s->hw->holder_type;
++  for (int attempt = 0; attempt < 40; ++attempt) {
++    status = avision_cmd (&s->av_con, test_unit_ready, sizeof (test_unit_ready),
++                          0, 0, 0, 0);
++    if (status == SANE_STATUS_GOOD) {
++      status = get_frame_info (s);
++      if (status == SANE_STATUS_GOOD) {
++        if (frame == 0xff && s->hw->holder_type == 0xff)
++          return SANE_STATUS_GOOD;
++        if (frame != 0xff) {
++          if (s->hw->holder_type != holder_type || s->hw->holder_type == 0xff)
++            return SANE_STATUS_NO_DOCS;
++          if (s->hw->current_frame == frame)
++            return SANE_STATUS_GOOD;
++        }
++      }
++    }
++    if (status != SANE_STATUS_GOOD && status != SANE_STATUS_DEVICE_BUSY)
++      return status;
++    usleep (500000);
++  }
++  return SANE_STATUS_DEVICE_BUSY;
++}
++
+ static SANE_Status
+ set_frame (Avision_Scanner* s, SANE_Word frame)
+ {
+@@ -4377,6 +4407,8 @@
+     DBG (1, "set_frame: send_data (%s)\n", sane_strstatus (status));
+   }
+ 
++  if (status == SANE_STATUS_GOOD && is_minolta_5400 (s) && frame != 0xff)
++    status = minolta_wait_for_frame (s, frame);
+   return status;
+ }
+ 
+@@ -4426,20 +4458,7 @@
+   if (status != SANE_STATUS_GOOD)
+     return status;
+ 
+-  /* One movement request. All subsequent commands only read status. */
+-  for (int attempt = 0; attempt < 40; ++attempt) {
+-    status = avision_cmd (&s->av_con, test_unit_ready, sizeof (test_unit_ready),
+-                          0, 0, 0, 0);
+-    if (status == SANE_STATUS_GOOD) {
+-      status = get_frame_info (s);
+-      if (status == SANE_STATUS_GOOD && s->hw->holder_type == 0xff)
+-        return SANE_STATUS_GOOD;
+-    }
+-    if (status != SANE_STATUS_GOOD && status != SANE_STATUS_DEVICE_BUSY)
+-      return status;
+-    usleep (500000);
+-  }
+-  return SANE_STATUS_DEVICE_BUSY;
++  return minolta_wait_for_frame (s, 0xff);
+ }
+ 
+ static SANE_Status

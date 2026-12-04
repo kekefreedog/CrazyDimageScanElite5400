@@ -1,0 +1,126 @@
+--- a/backend/avision.c
++++ b/backend/avision.c
+@@ -2453,6 +2453,7 @@
+ 				 SANEI_SCSI_Sense_Handler sense_handler,
+ 				 void *sense_arg)
+ {
++  av_con->focus_sweep = SANE_FALSE;
+   if (av_con->connection_type == AV_SCSI) {
+     return sanei_scsi_open (device_name, &(av_con->scsi_fd),
+ 			    sense_handler, sense_arg);
+@@ -2521,7 +2522,7 @@
+     /* some commands on some devices need a rather long time to respond */
+ #define STD_TIMEOUT 30000
+ #define STD_STATUS_TIMEOUT 10000
+-    int retry = 4;
++    int retry = av_con->focus_sweep ? 2 : 4;
+     int write_timeout = STD_TIMEOUT;
+     int read_timeout = STD_TIMEOUT;
+     int status_timeout = STD_STATUS_TIMEOUT;
+@@ -4414,7 +4415,7 @@
+ 
+ /* FS-V4 uses eight bytes of focus data with a signed-magnitude position.
+    Stay inside the working range used by the Minolta/VueScan film transport. */
+-static const SANE_Range minolta_focus_range = { -150, 150, 1 };
++static const SANE_Range minolta_focus_range = { -170, 170, 1 };
+ 
+ static SANE_Status
+ minolta_set_focus (Avision_Scanner* s, SANE_Word position)
+@@ -6308,20 +6309,26 @@
+   struct command_send scmd;
+   int table = 0;
+   int i;
+-  struct acceleration_info accel_info = accel_info;
++  struct acceleration_info accel_info = { 0 };
+   uint8_t* table_data;
+ 
+   DBG (3, "send_acceleration_table:\n");
+ 
+   do {
+     status = get_acceleration_info (s, &accel_info);
++    if (status != SANE_STATUS_GOOD)
++      return status;
++    if (s->av_con.focus_sweep && accel_info.table_count != 2)
++      return SANE_STATUS_INVAL;
+ 
+     if (accel_info.table_count == 0) {
+       DBG (3, "send_acceleration_table: device does not need tables\n");
+       return SANE_STATUS_GOOD;
+     }
+ 
+-    if (accel_info.target_speed > accel_info.start_speed ||
++    if (!accel_info.base_units || !accel_info.table_units || !accel_info.stable_steps ||
++        accel_info.start_speed > 255 || table >= accel_info.table_count ||
++        accel_info.target_speed > accel_info.start_speed ||
+         accel_info.target_speed == 0 ||
+         accel_info.total_steps <= accel_info.stable_steps) {
+       DBG (1, "send_acceleration_table: table does not look right.\n");
+@@ -6334,7 +6341,9 @@
+     }
+ 
+     /* so far I assume we have one byte tables as used in the C6 ASIC ... */
+-    table_data = malloc (accel_info.total_steps + 1000);
++    table_data = malloc (accel_info.total_steps);
++    if (!table_data)
++      return SANE_STATUS_NO_MEM;
+ 
+     memset (&scmd, 0x00, sizeof (scmd));
+     scmd.opc = AVISION_SCSI_SEND;
+@@ -6365,7 +6374,7 @@
+ 	float now_count_f = now_count;
+ 	table_data [i++] = (uint8_t) accel_info.start_speed;
+ 
+-	while (now_count != accel_info.target_speed)
++	while (now_count != accel_info.target_speed && i < accel_info.total_steps)
+ 	  {
+ 	    now_count_f = now_count_f - (now_count_f -
+ 					 accel_info.target_speed) * mid;
+@@ -6374,9 +6383,9 @@
+ 	  }
+ 
+ 
+-	if (i == accel_steps)
++	if (i == accel_steps && now_count == accel_info.target_speed)
+ 	  break;
+-	if (i > accel_steps)
++	if (i > accel_steps || now_count != accel_info.target_speed)
+ 	  low_lim = mid;
+ 	else
+ 	  up_lim = mid;
+@@ -6394,7 +6403,7 @@
+ 	int add_count;
+ 
+ 	/* count total steps in table */
+-	uint32_t table_total = 0;
++	uint64_t table_total = 0;
+ 	for (i = 0; i < accel_info.total_steps; i++)
+ 	  table_total += table_data [i];
+ 
+@@ -6444,6 +6453,8 @@
+     }
+ 
+     free (table_data); table_data = 0;
++    if (status != SANE_STATUS_GOOD)
++      return status;
+ 
+     table++;
+   } while (table < accel_info.table_count);
+@@ -7204,6 +7215,8 @@
+ 
+   return status;
+ }
++
++#include "minolta_focus.c"
+ 
+ static SANE_Status
+ init_options (Avision_Scanner* s)
+--- a/backend/avision.h
++++ b/backend/avision.h
+@@ -135,6 +135,7 @@
+     AVISION_USB_INT_STATUS,      /* interrupt endp. (USB 1.x device) status */
+     AVISION_USB_BULK_STATUS      /* bulk endp. (USB 2.0 device) status */
+   } usb_status;
++  SANE_Bool focus_sweep; /* one USB submission per native FS-V4 focus command */
+ 
+ } Avision_Connection;
+ 

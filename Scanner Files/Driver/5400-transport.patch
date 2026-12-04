@@ -1,0 +1,301 @@
+--- a/backend/avision.h
++++ b/backend/avision.h
+@@ -386,6 +386,7 @@
+ 
+   OPT_MISC_GROUP,
+   OPT_FRAME,             /* Film holder control */
++  OPT_EJECT_HOLDER,
+ 
+   OPT_POWER_SAVE_TIME,   /* set power save time to the scanner */
+ 
+@@ -558,6 +559,7 @@
+ 
+   /* Parsed option values and variables that are valid only during
+      the actual scan: */
++  SANE_Status transport_status; /* latched after a 5400 parking failure */
+   SANE_Bool prepared;		/* first page marker */
+   SANE_Bool scanning;           /* scan in progress */
+   unsigned int page;            /* page counter, 0: uninitialized, 1: scanning 1st page, ... */
+--- a/backend/avision.c
++++ b/backend/avision.c
+@@ -2195,6 +2195,12 @@
+ 
+   debug_print_raw (1, "sense_handler: data:\n", sense, 8 + additional_sense);
+ 
++  /* Fixed-format NOT READY with "becoming ready" / "operation in progress".
++     The VALID bit pertains to the information field, not to ASC/ASCQ. */
++  if (error_code == 0x70 && sense_key == 0x02 && additional_sense >= 6 &&
++      sense[12] == 0x04 && (sense[13] == 0x01 || sense[13] == 0x07))
++    return SANE_STATUS_DEVICE_BUSY;
++
+   /* request valid? */
+   if (! (sense[0] & (1<<7))) {
+     DBG (1, "sense_handler: sense not valid ...\n");
+@@ -2318,7 +2324,7 @@
+ 
+ 	ADDITIONAL_SENSE (0xA0,0x01, "Filter Positioning Error");
+ 
+-	ADDITIONAL_SENSE (0x90,0x00, "Scanner busy (FW busy)");
++	ADDITIONAL_SENSE (0x90,0x00, "Scanner busy (FW busy)"; status = SANE_STATUS_DEVICE_BUSY);
+ 
+       default:
+ 	sprintf (textbuf, "Unknown sense code asc: 0x%02x, ascq: 0x%02x",
+@@ -2539,6 +2545,13 @@
+       cmd_size = min_usb_size;
+     }
+ 
++    /* Do not replay film movement if the USB acknowledgement was lost. */
++    if ((m_cmd[0] == AVISION_SCSI_SEND &&
++         m_cmd[2] == AVISION_DATATYPECODE_FILM_HOLDER_SENSE) ||
++        (m_cmd[0] == AVISION_SCSI_OBJECT_POSITION &&
++         m_cmd[1] == AVISION_SCSI_OP_GO_HOME))
++      retry = 2;  /* write_usb_cmd pre-decrements this counter */
++
+     /* per command class timeout tweaks */
+     switch (m_cmd[0]) {
+       case AVISION_SCSI_INQUIRY:
+@@ -2638,6 +2651,8 @@
+      * this is needed - otherwise the scanner will hang ... */
+     sanei_usb_set_timeout (status_timeout);
+     status = avision_usb_status (av_con, /*retry*/ 1, status_timeout);
++    if (m_cmd[0] == AVISION_SCSI_TEST_UNIT_READY && status == SANE_STATUS_DEVICE_BUSY)
++      return status;
+     /* next i/o hardening attempt - and yes this gets ugly ... */
+     if (status != SANE_STATUS_GOOD && status != SANE_STATUS_INVAL)
+       goto write_usb_cmd;
+@@ -4133,7 +4148,7 @@
+ }
+ 
+ static SANE_Status
+-get_frame_info (Avision_Scanner* s)
++read_frame_info (Avision_Scanner* s, uint8_t* report)
+ {
+   Avision_Device* dev = s->hw;
+ 
+@@ -4159,7 +4174,7 @@
+   if (status != SANE_STATUS_GOOD || size != sizeof (result)) {
+     status = (status != SANE_STATUS_GOOD)? status: SANE_STATUS_IO_ERROR;
+     DBG (1, "get_frame_info: read failed (%s)\n", sane_strstatus (status));
+-    return (status);
++    return status == SANE_STATUS_GOOD ? SANE_STATUS_IO_ERROR : status;
+   }
+ 
+   debug_print_raw (6, "get_frame_info: raw data\n", result, size);
+@@ -4190,7 +4205,15 @@
+   else
+     dev->frame_range.max = 1;
+ 
++  if (report)
++    memcpy (report, result, sizeof (result));
+   return SANE_STATUS_GOOD;
++}
++
++static SANE_Status
++get_frame_info (Avision_Scanner* s)
++{
++  return read_frame_info (s, NULL);
+ }
+ 
+ static SANE_Status
+@@ -4252,13 +4275,33 @@
+   return SANE_STATUS_GOOD;
+ }
+ 
++static SANE_Bool
++is_minolta_5400 (const Avision_Scanner* s)
++{
++  return s->hw->hw->usb_vendor == 0x0686 && s->hw->hw->usb_product == 0x400e;
++}
++
++/* Poll readiness only. A jam or ambiguous I/O result ends the operation. */
++static SANE_Status
++minolta_ready (Avision_Scanner* s)
++{
++  for (int attempt = 0; attempt < 20; ++attempt) {
++    SANE_Status status = avision_cmd (&s->av_con, test_unit_ready,
++                                      sizeof (test_unit_ready), 0, 0, 0, 0);
++    if (status != SANE_STATUS_DEVICE_BUSY)
++      return status;
++    usleep (500000);
++  }
++  return SANE_STATUS_DEVICE_BUSY;
++}
++
+ static SANE_Status
+ set_frame (Avision_Scanner* s, SANE_Word frame)
+ {
+   struct {
+     struct command_send cmd;
+     uint8_t data[8];
+-  } scmd;
++  } scmd = { 0 };
+ 
+   Avision_Device* dev = s->hw;
+   SANE_Status status;
+@@ -4267,14 +4310,27 @@
+ 
+   /* Better check the current status of the film holder, because it
+      can be changed between scans. */
+-  status = get_frame_info (s);
++  /* The FS-V4 eject observed on a slide holder echoes the current eight-byte
++     holder report, changing only the requested frame. */
++  status = read_frame_info (s, is_minolta_5400 (s) && frame == 0xff ? scmd.data : NULL);
+   if (status != SANE_STATUS_GOOD)
+     return status;
+ 
+   /* No film holder? */
+   if (dev->holder_type == 0xff) {
++    if (frame == 0xff && is_minolta_5400 (s))
++      return SANE_STATUS_GOOD;
+     DBG (1, "set_frame: No film holder!!\n");
+     return SANE_STATUS_INVAL;
++  }
++
++  if (frame == 0xff && is_minolta_5400 (s)) {
++    if (dev->holder_type != 2 && dev->holder_type != 3)
++      return SANE_STATUS_UNSUPPORTED;
++    if (dev->current_frame == 0xff)
++      return SANE_STATUS_GOOD;  /* already ejecting: only poll */
++    if (dev->current_frame < 1 || dev->current_frame > dev->frame_range.max)
++      return SANE_STATUS_INVAL;
+   }
+ 
+   /* Requesting frame 0xff indicates eject/rewind */
+@@ -4284,10 +4340,11 @@
+     return SANE_STATUS_INVAL;
+   }
+ 
+-  memset (&scmd, 0, sizeof (scmd));
+   scmd.cmd.opc = AVISION_SCSI_SEND;
+   scmd.cmd.datatypecode = AVISION_DATATYPECODE_FILM_HOLDER_SENSE; /* send film holder "sense" */
+-  set_double (scmd.cmd.datatypequal, dev->data_dq);
++  /* Minolta 1.1.5 uses qualifier zero for the holder eject write. */
++  set_double (scmd.cmd.datatypequal,
++              frame == 0xff && is_minolta_5400 (s) ? 0 : dev->data_dq);
+   set_triple (scmd.cmd.transferlen, sizeof (scmd.data) );
+ 
+   scmd.data[0] = (uint8_t) dev->holder_type;
+@@ -4300,6 +4357,32 @@
+   }
+ 
+   return status;
++}
++
++static SANE_Status
++minolta_eject (Avision_Scanner* s)
++{
++  SANE_Status status = minolta_ready (s);
++  if (status != SANE_STATUS_GOOD)
++    return status;
++  status = set_frame (s, 0xff);
++  if (status != SANE_STATUS_GOOD)
++    return status;
++
++  /* One movement request. All subsequent commands only read status. */
++  for (int attempt = 0; attempt < 40; ++attempt) {
++    status = avision_cmd (&s->av_con, test_unit_ready, sizeof (test_unit_ready),
++                          0, 0, 0, 0);
++    if (status == SANE_STATUS_GOOD) {
++      status = get_frame_info (s);
++      if (status == SANE_STATUS_GOOD && s->hw->holder_type == 0xff)
++        return SANE_STATUS_GOOD;
++    }
++    if (status != SANE_STATUS_GOOD && status != SANE_STATUS_DEVICE_BUSY)
++      return status;
++    usleep (500000);
++  }
++  return SANE_STATUS_DEVICE_BUSY;
+ }
+ 
+ static SANE_Status
+@@ -6944,6 +7027,8 @@
+ {
+   int exit_status;
+ 
++  /* Before the duplex flag changes, it identifies the cached IR return. */
++  SANE_Bool physical_5400 = is_minolta_5400 (s) && !s->duplex_rear_valid;
+   DBG (3, "do_eof:\n");
+ 
+   /* we do not scan anymore */
+@@ -6968,6 +7053,18 @@
+   sanei_thread_waitpid (s->reader_pid, &exit_status);
+   sanei_thread_invalidate (s->reader_pid);
+ 
++  /* The owner parks after the physical reader has stopped. Preserve the
++     completed image, but latch a transport fault before any later motion. */
++  if (physical_5400 && exit_status == SANE_STATUS_EOF) {
++    SANE_Status status = release_unit (s, 0);
++    if (status == SANE_STATUS_GOOD)
++      status = minolta_ready (s);
++    if (status == SANE_STATUS_GOOD)
++      status = object_position (s, AVISION_SCSI_OP_GO_HOME);
++    if (status == SANE_STATUS_GOOD)
++      status = minolta_ready (s);
++    s->transport_status = status;
++  }
+   DBG (3, "do_eof: returning %d\n", exit_status);
+   return (SANE_Status)exit_status;
+ }
+@@ -7410,6 +7507,15 @@
+   s->val[OPT_FRAME].w = dev->current_frame;
+   if (dev->scanner_type != AV_FILM)
+     s->opt[OPT_FRAME].cap |= SANE_CAP_INACTIVE;
++
++  s->opt[OPT_EJECT_HOLDER].name = "eject-holder";
++  s->opt[OPT_EJECT_HOLDER].title = "Eject film holder";
++  s->opt[OPT_EJECT_HOLDER].desc = "Eject the 35 mm holder and confirm its release.";
++  s->opt[OPT_EJECT_HOLDER].type = SANE_TYPE_BUTTON;
++  s->opt[OPT_EJECT_HOLDER].size = 0;
++  s->opt[OPT_EJECT_HOLDER].cap = SANE_CAP_SOFT_SELECT;
++  if (!is_minolta_5400 (s))
++    s->opt[OPT_EJECT_HOLDER].cap |= SANE_CAP_INACTIVE;
+ 
+   /* power save time */
+   s->opt[OPT_POWER_SAVE_TIME].name = "power-save-time";
+@@ -8339,7 +8445,7 @@
+     {
+       DBG (1, "reader_process: virtual duplex scan - no device cleanup!\n");
+     }
+-  else
++  else if (!is_minolta_5400 (s))
+     {
+       /* poll the cancel button if the scanner is marked as having one */
+       if (dev->hw->feature_type & AV_CANCEL_BUTTON) {
+@@ -8954,6 +9060,8 @@
+   if (option >= NUM_OPTIONS)
+     return SANE_STATUS_INVAL;
+ 
++  if (s->transport_status != SANE_STATUS_GOOD)
++    return s->transport_status;
+   cap = s->opt[option].cap;
+ 
+   if (!SANE_OPTION_IS_ACTIVE (cap))
+@@ -9043,6 +9151,8 @@
+       if (!SANE_OPTION_IS_SETTABLE (cap))
+ 	return SANE_STATUS_INVAL;
+ 
++      if (option == OPT_EJECT_HOLDER)
++        return minolta_eject (s);
+       status = constrain_value (s, option, val, info);
+       if (status != SANE_STATUS_GOOD)
+ 	return status;
+@@ -9223,6 +9333,9 @@
+   if (s->scanning)
+     return SANE_STATUS_DEVICE_BUSY;
+ 
++  if (s->transport_status != SANE_STATUS_GOOD)
++    return s->transport_status;
++
+   /* Clear cancellation status */
+   s->cancelled = SANE_FALSE;
+ 
+@@ -9239,7 +9352,8 @@
+   if (!is_adf_scan (s))
+     s->page = 0;
+ 
+-  if (s->page > 0 && s->duplex_rear_valid) {
++  /* A film scan resets page to zero even when its IR buffer is ready. */
++  if ((s->page > 0 || is_minolta_5400 (s)) && s->duplex_rear_valid) {
+     DBG (1, "sane_start: virtual duplex rear data valid.\n");
+     goto start_scan_end;
+   }

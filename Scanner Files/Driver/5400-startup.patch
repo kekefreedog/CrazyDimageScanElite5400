@@ -1,0 +1,152 @@
+--- a/backend/avision.c
++++ b/backend/avision.c
+@@ -4195,6 +4195,11 @@
+        ((i=(size_t) (BIT(result[1],3)<<1)+BIT(result[0],2))==0)?"Unknown":
+        (i==1)?"B&W Negative":(i==2)?"Color slide":"Color Negative");
+ 
++  if (dev->hw->usb_vendor == 0x0686 && dev->hw->usb_product == 0x400e &&
++      result[0] != 0xff && ((result[0] != 2 && result[0] != 3) ||
++                             (result[2] != 4 && result[2] != 6)))
++    return SANE_STATUS_UNSUPPORTED;
++
+   dev->holder_type = result[0];
+   dev->current_frame = result[1];
+ 
+@@ -4286,6 +4291,21 @@
+     usleep (500000);
+   }
+   return SANE_STATUS_DEVICE_BUSY;
++}
++
++/* FS-V4 can report a medium error once on insertion and then identify the
++   holder. Only startup and empty-to-loaded sensing use this read-only retry. */
++static SANE_Status
++minolta_sense_holder (Avision_Scanner* s)
++{
++  SANE_Status status = get_frame_info (s);
++  if (status != SANE_STATUS_JAMMED && status != SANE_STATUS_DEVICE_BUSY)
++    return status;
++  usleep (1000000);
++  status = minolta_ready (s);
++  if (status != SANE_STATUS_GOOD)
++    return status;
++  return get_frame_info (s);
+ }
+ 
+ static SANE_Status
+@@ -5284,7 +5304,7 @@
+ 
+   /* for a film scanner try to retrieve additional frame information */
+   if (dev->scanner_type == AV_FILM) {
+-    status = get_frame_info (s);
++    status = is_minolta_5400 (s) ? minolta_sense_holder (s) : get_frame_info (s);
+     if (status != SANE_STATUS_GOOD)
+       return status;
+   }
+@@ -8786,6 +8806,7 @@
+     free (dev);
+   }
+   first_dev = NULL;
++  num_devices = 0;
+ 
+   free(devlist);
+   devlist = NULL;
+@@ -8817,6 +8838,54 @@
+ 
+   *device_list = devlist;
+   return SANE_STATUS_GOOD;
++}
++
++/* Preflight for the FS-V4 launcher. Discovery has already identified the device.
++   All three commands are queries. Close USB before the vendor app takes over. */
++SANE_Status
++sane_avision_minolta_startup_status (SANE_String_Const name, char revision[5],
++                                     SANE_Int *requested, SANE_Int *holder)
++{
++  Avision_Device *dev;
++  Avision_Scanner probe = { 0 };
++  uint8_t info[AVISION_INQUIRY_SIZE_V1] = { 0 };
++  struct command_read cmd = { 0 };
++  firmware_status fw = { 0 };
++  size_t size = sizeof (fw);
++  SANE_Status status;
++
++  for (dev = first_dev; dev; dev = dev->next)
++    if (strcmp (dev->sane.name, name) == 0)
++      break;
++  if (!dev || !revision || !requested || !holder)
++    return SANE_STATUS_INVAL;
++  probe.hw = dev;
++  if (!is_minolta_5400 (&probe))
++    return SANE_STATUS_UNSUPPORTED;
++  probe.av_con = dev->connection;
++  status = avision_open (name, &probe.av_con, sense_handler, 0);
++  if (status != SANE_STATUS_GOOD)
++    return status;
++  status = inquiry (probe.av_con, info, sizeof (info));
++  if (status == SANE_STATUS_GOOD) {
++    memcpy (revision, info + 32, 4);
++    revision[4] = 0;
++    cmd.opc = AVISION_SCSI_READ;
++    cmd.datatypecode = AVISION_DATATYPECODE_FIRMWARE_STATUS;
++    set_double (cmd.datatypequal, dev->data_dq);
++    set_triple (cmd.transferlen, size);
++    status = avision_cmd (&probe.av_con, &cmd, sizeof (cmd), 0, 0, &fw, &size);
++    if (status == SANE_STATUS_GOOD && size != sizeof (fw))
++      status = SANE_STATUS_IO_ERROR;
++  }
++  if (status == SANE_STATUS_GOOD) {
++    *requested = fw.download_firmware;
++    status = minolta_sense_holder (&probe);
++    if (status == SANE_STATUS_GOOD)
++      *holder = dev->holder_type;
++  }
++  avision_close (&probe.av_con);
++  return status;
+ }
+ 
+ SANE_Status
+@@ -8961,6 +9030,31 @@
+     }
+     DBG (1, "sane_open: temporary fname for duplex scans: %s\n", s->duplex_rear_fname);
+     close(fd);
++  }
++
++  /* A loaded FS-V4 can be reopened when the device reports that imaging
++     handles calibration, or that no calibration is needed. The empty-holder
++     sequence (early window and GO_HOME) must never run with film installed. */
++  if (is_minolta_5400 (s) && dev->holder_type != 0xff) {
++    struct calibration_format format = { 0 };
++    status = minolta_ready (s);
++    if (status == SANE_STATUS_GOOD) {
++      if ((dev->holder_type != 2 && dev->holder_type != 3) ||
++          dev->current_frame < 1 || dev->current_frame > dev->frame_range.max)
++        status = SANE_STATUS_DEVICE_BUSY;
++      else
++        status = get_calib_format (s, &format);
++    }
++    if (status == SANE_STATUS_GOOD &&
++        (force_calibration || (dev->hw->feature_type & AV_FORCE_CALIB) ||
++         (format.flags != 2 && format.flags != 3) || !format.pixel_per_line ||
++         (format.bytes_per_channel != 1 && format.bytes_per_channel != 2)))
++      status = SANE_STATUS_DEVICE_BUSY;
++    if (status != SANE_STATUS_GOOD) {
++      sane_close (s);
++      *handle = 0;
++    }
++    return status;
+   }
+ 
+   /* calibrate film scanners, as this must be done without the
+@@ -9150,7 +9244,10 @@
+ 	  *(SANE_Word*) val = s->val[option].w;
+ 	  return SANE_STATUS_GOOD;
+ 	case OPT_FRAME:
+-	  status = get_frame_info (s);
++          if (is_minolta_5400 (s) && dev->holder_type == 0xff)
++            status = minolta_sense_holder (s);
++          else
++            status = get_frame_info (s);
+ 	  *(SANE_Word*) val = s->val[option].w;
+ 	  return status;
+ 

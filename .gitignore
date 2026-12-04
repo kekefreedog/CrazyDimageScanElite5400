@@ -1,0 +1,32 @@
+# The working directory also holds personal scans, recovery data and vendor media.
+# Only project sources belong in a public checkout.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/setup.sh
+!/CrazyDimageScanElite5400.command
+!/Scanner Files/
+/Scanner Files/*
+!/Scanner Files/*.py
+!/Scanner Files/Preview.command
+!/Scanner Files/Driver/
+!/Scanner Files/Software/
+/Scanner Files/Driver/*
+!/Scanner Files/Driver/*.patch
+!/Scanner Files/Driver/minolta_focus.c
+!/Scanner Files/Driver/minolta_startup.c
+!/Scanner Files/Driver/build.sh
+!/Scanner Files/Driver/COPYING
+!/Scanner Files/Driver/LICENSE
+/Scanner Files/Software/*
+!/Scanner Files/Software/contact_sheet.m
+
+/scanned/
+/Previews/
+/Scanner Files/Sessions/
+.DS_Store
+__pycache__/
+!/docs/
+/docs/*
+!/docs/5400-service-reference.md
