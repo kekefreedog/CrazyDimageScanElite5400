@@ -19,10 +19,12 @@
      int status_timeout = STD_STATUS_TIMEOUT;
 @@ -4414,7 +4415,7 @@
  
- /* FS-V4 uses eight bytes of focus data with a signed-magnitude position.
-    Stay inside the working range used by the Minolta/VueScan film transport. */
+-/* FS-V4 uses eight bytes of focus data with a signed-magnitude position.
+-   Stay inside the working range used by the Minolta/VueScan film transport. */
 -static const SANE_Range minolta_focus_range = { -150, 150, 1 };
-+static const SANE_Range minolta_focus_range = { -170, 170, 1 };
++/* Conservative application travel envelope in signed FS-V4 focus units.
++   The service manual does not specify the motor's physical end stops. */
++static const SANE_Range minolta_focus_range = { -32, 32, 1 };
  
  static SANE_Status
  minolta_set_focus (Avision_Scanner* s, SANE_Word position)

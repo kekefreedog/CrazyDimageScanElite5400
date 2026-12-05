@@ -53,6 +53,12 @@ Open the launcher from Finder or run it from Terminal. To try the animation or i
 3. With **Preview first** enabled, review the frames, adjust rotation or brightness, and confirm the selection. **Dust** uses a separate infrared capture to clean the RGB image.
 4. After ejection, choose **C** to load another holder into the same batch and continue frame numbering. Choose **N** to generate a labeled JPEG contact sheet and begin a new batch, or **Q** to exit. If a batch is interrupted, the launcher offers to resume it.
 
+A very dark preview triggers one more 675 dpi capture. The launcher requests +2 EV of RGB exposure and uses a 16-bit read when the Minolta profiles are installed. If autofocus found too little detail, it can retry at the longer exposure. If the scanner still returns a flat dark frame, the batch stops and can be resumed after checking the slide and calibrating with the holder out.
+
+Autofocus starts at zero and measures a small patch at the center of the film. The launcher and driver limit lens targets to **−32 through +32** in FS-V4 focus units. A flat patch ends that focus attempt at zero. A dark-slide retry can increase exposure while keeping the same travel limit. A saved focus within the limit can be reused for the final scan. These numbers are a conservative software limit. Minolta’s service manual describes the movement without specifying numeric motor stops.
+
+Review shows a **Proposed** exposure for each slot and selects it for the production scan. For example, **Proposed +2.0 EV (autofocus)** means the scanner found focus at four times its normal RGB exposure. When there is no recorded autofocus exposure, the proposal uses the exposure of the saved preview. Use **+** or **−** to adjust the selected frame by half a stop, **A** to restore its proposal, or **0** for normal exposure. Review updates the JPEG and remembers your choice if you resume the batch.
+
 ## Where images go
 
 ```text

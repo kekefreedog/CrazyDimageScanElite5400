@@ -1,61 +1,7 @@
-# The working directory also holds personal scans, recovery data and vendor media.
-# Allow project sources, manuals and the offline repair library.
-/*
-!/.gitignore
-!/.gitattributes
-!/LICENSE
-!/README.md
-!/setup.sh
-!/CrazyDimageScanElite5400.command
-!/Scanner Files/
-/Scanner Files/*
-!/Scanner Files/*.py
-!/Scanner Files/Preview.command
-!/Scanner Files/Driver/
-!/Scanner Files/Software/
-!/Scanner Files/Official Minolta/
-/Scanner Files/Official Minolta/*
-!/Scanner Files/Official Minolta/Hardware manual.pdf
-!/Scanner Files/Official Minolta/Software manual.pdf
-!/Scanner Files/Official Minolta/Service manual 2890.pdf
-/Scanner Files/Driver/*
-!/Scanner Files/Driver/*.patch
-!/Scanner Files/Driver/minolta_focus.c
-!/Scanner Files/Driver/minolta_startup.c
-!/Scanner Files/Driver/build.sh
-!/Scanner Files/Driver/COPYING
-!/Scanner Files/Driver/LICENSE
-/Scanner Files/Software/*
-!/Scanner Files/Software/contact_sheet.m
-
 /scanned/
 /[Pp]review/
 /[Pp]reviews/
 /Scanner Files/Sessions/
+/Scanner Files/Software/
 .DS_Store
 __pycache__/
-!/docs/
-/docs/*
-!/docs/5400-service-reference.md
-!/docs/5400-service-reference.pdf
-!/docs/minolta-manuals.sha256
-!/docs/Official Minolta/
-/docs/Official Minolta/*
-!/docs/Official Minolta/Hardware manual.pdf
-!/docs/Official Minolta/Software manual.pdf
-!/docs/Official Minolta/Service manual 2890.pdf
-!/docs/repair-library/
-/docs/repair-library/*
-!/docs/repair-library/index.html
-!/docs/repair-library/library.css
-!/docs/repair-library/SHA256SUMS
-!/docs/repair-library/field/
-/docs/repair-library/field/*
-!/docs/repair-library/field/*.html
-!/docs/repair-library/pdf/
-/docs/repair-library/pdf/*
-!/docs/repair-library/pdf/*.pdf
-!/docs/repair-library/photos/
-/docs/repair-library/photos/*
-!/docs/repair-library/photos/*.jpg
-!/docs/repair-library/photos/*.webp

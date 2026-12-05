@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime
 from pathlib import Path
 
-from minolta_sane import HolderBusy, HolderNotReady, ROTATION_FILTERS, open_scanner, scanner_on_usb
+from minolta_sane import HolderBusy, HolderNotReady, ROTATION_FILTERS, allowed_focus, open_scanner, scanner_on_usb
 from scan_session import (BatchSession, OPTIONS, choose_session, launcher_lock, organize_batches,
                           production_frames, results_directory)
 from scan_terminal import action_prompt, connection_view, interactive_output, stage_heading, stage_note, styled
@@ -273,7 +273,7 @@ def finish_dust_batch(scans, metadata, dpi, auto_tone, state=None):
                 continue
             try:
                 scans[slot] = finish_dust_scan(folder, folder.name, metadata, dpi, auto_tone=auto_tone,
-                                               ev=state.brightness(slot) if state else 0.0,
+                                               ev=state.render_ev(slot) if state else 0.0,
                                                optical=state.optical_exposure(slot) if state else False)
             except (OSError, ValueError, subprocess.CalledProcessError) as error:
                 errors.append(f"Slot {slot} in {folder}: {error}")
@@ -437,19 +437,32 @@ def render_auto_tone(source, target, bits, dpi, ev=0.0, auto=True, optical=False
     subprocess.run(args, check=True)
 
 
-def report_flat_shadows(tiff, ffmpeg):
-    # Nearest-neighbor sampling retains exact plateau values. Omit the film edges.
+def preview_levels(tiff, ffmpeg, *, report_shadows=False):
+    """Meter the film interior, excluding the mount and isolated dust specks."""
     sample = subprocess.check_output([ffmpeg, "-nostdin", "-v", "error", "-i", str(tiff),
                                       "-vf", "crop=iw*0.9:ih*0.9,scale=160:160:flags=neighbor",
                                       "-frames:v", "1", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"])
-    pixels = zip(sample[0::3], sample[1::3], sample[2::3])
-    dark = Counter(rgb for rgb in pixels if max(rgb) <= 16)
-    if dark:
-        rgb, count = dark.most_common(1)[0]
-        share = count / (len(sample) // 3)
-        if share >= .10:
-            print(f"Shadow check: {share:.0%} of the sampled picture has one dark RGB value {rgb}. "
-                  "A tone curve cannot recover detail in those pixels.", flush=True)
+    if len(sample) != 160 * 160 * 3:
+        raise ValueError(f"Incomplete preview sample from {tiff}.")
+    channels = [sample[i::3] for i in range(3)]
+    levels = sorted(map(max, zip(*channels)))
+    high = levels[99 * len(levels) // 100]
+    if report_shadows and high > DARK_PREVIEW_WHITE:
+        dark = Counter(rgb for rgb in zip(*channels) if max(rgb) <= 16)
+        if dark:
+            rgb, count = dark.most_common(1)[0]
+            share = count / len(levels)
+            if share >= .10:
+                print(f"Shadow check: {share:.0%} of the sampled picture has one dark RGB value {rgb}. "
+                      "A tone curve cannot recover detail in those pixels.", flush=True)
+    # Preserve a mostly black image with a small highlight or a colored edge.
+    detail = any(max(channel) - min(channel) > 1 for channel in channels)
+    return levels[len(levels) // 100], high, detail
+
+
+# The 8-bit FS-V4 previews from an unlit frame can sit at code 10 throughout.
+DARK_PREVIEW_WHITE = 24
+DARK_PREVIEW_EV = 2.0
 
 
 def write_preview_jpeg(tiff, target, ffmpeg, metadata, soft=False, ev=0.0, *, strict=False):
@@ -507,16 +520,23 @@ def saved_files():
 
 def review_selection(previews, ffmpeg, production, rotations, metadata, soft=False, state=None):
     print_paths("Previews ready to review", previews)
+    proposals = {slot: state.exposure_proposal(slot) if state else (0.0, "preview") for slot in previews}
     stops = {slot: state.brightness(slot) if state else 0.0 for slot in previews}
 
     def adjust(slot, delta):
-        ev = 0.0 if delta == 0 else min(3.0, max(-2.0, stops[slot] + delta))
+        if delta is None:
+            ev = proposals[slot][0]
+        elif delta == 0:
+            ev = 0.0
+        else:
+            ev = min(3.0, max(-2.0, stops[slot] + delta))
         if ev == stops[slot]:
             return
         path = previews[slot]
         with tempfile.TemporaryDirectory(dir=path.parent, prefix=".brightness-") as directory:
             jpeg = Path(directory) / "preview.jpg"
-            write_preview_jpeg(path, jpeg, ffmpeg, metadata, soft, ev, strict=True)
+            base = state.preview_exposure(slot) if state else 0.0
+            write_preview_jpeg(path, jpeg, ffmpeg, metadata, soft, ev - base, strict=True)
             if state:
                 prior = state.data.get("brightness", {})
                 try:
@@ -540,7 +560,8 @@ def review_selection(previews, ffmpeg, production, rotations, metadata, soft=Fal
                             str(rotated)], check=True)
             tag_saved(metadata, rotated)
             jpeg = rotated.with_suffix(".jpg")
-            write_preview_jpeg(rotated, jpeg, ffmpeg, metadata, soft, stops[slot])
+            base = state.preview_exposure(slot) if state else 0.0
+            write_preview_jpeg(rotated, jpeg, ffmpeg, metadata, soft, stops[slot] - base)
             prior = Path(directory) / "prior.tiff"
             os.link(path, prior)
             if state:
@@ -565,20 +586,22 @@ def review_selection(previews, ffmpeg, production, rotations, metadata, soft=Fal
         except curses.error:
             pass
         else:
-            return curses.wrapper(review_frames, previews, ffmpeg, production, rotations, turn, stops, adjust)
+            return curses.wrapper(review_frames, previews, ffmpeg, production, rotations, turn, stops, proposals, adjust)
 
+    for slot, (ev, source) in proposals.items():
+        print(f"Slot {slot} · Scan {stops[slot]:+.1f} EV · Proposed {ev:+.1f} EV ({source})")
     print("To rotate a preview 90 degrees, enter L or R and its slot (for example R 2).")
-    print("Brightness in half stops: + 2 brightens slot 2, - 2 darkens it, 0 2 resets it.")
+    print("For slot 2, + 2 or - 2 adjusts half a stop, A 2 uses the proposal, and 0 2 sets zero EV.")
     while True:
         choice = input("Return for all, enter slots, adjust a frame, or q to eject: ").strip()
-        brightness = re.fullmatch(r"([+\-0])\s*([1-6])", choice)
+        brightness = re.fullmatch(r"([+\-0a])\s*([1-6])", choice, re.IGNORECASE)
         if brightness:
             slot = int(brightness[2])
             if slot not in previews:
                 print("Choose a previewed slot.")
                 continue
             try:
-                adjust(slot, {"+": 0.5, "-": -0.5, "0": 0.0}[brightness[1]])
+                adjust(slot, {"+": 0.5, "-": -0.5, "0": 0.0, "a": None}[brightness[1].lower()])
                 print(f"Slot {slot} brightness {stops[slot]:+.1f} EV  {preview_jpeg_path(previews[slot])}")
             except (OSError, ValueError, subprocess.CalledProcessError) as error:
                 print(f"Could not update brightness. {error}", file=sys.stderr)
@@ -612,6 +635,88 @@ def review_selection(previews, ffmpeg, production, rotations, metadata, soft=Fal
             return ordered
 
 
+def save_preview(scanner, ffmpeg, frame, dpi, rotation, metadata, soft, preview_dir, saved, state, retry_focus):
+    key = "previews" if preview_dir else "outputs"
+    prior = state.artifact(key, frame) if state else None
+    parent = preview_dir or (state.capture_parent if state else ROOT)
+    parent.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=parent, prefix=".preview-") as directory:
+        stage = Path(directory)
+        image = stage / "normal.tiff"
+        if prior and prior.is_file():
+            image = prior
+        else:
+            with film_animation(frame) as progress:
+                scanner.capture(image, dpi, ffmpeg, rotation, progress)
+        low, high, detail = preview_levels(image, ffmpeg, report_shadows=True)
+        exposure = 0.0
+        if high <= DARK_PREVIEW_WHITE:
+            longer = scanner.set_option("exposure", round(100 * 2 ** DARK_PREVIEW_EV), optional=True)
+            profiles = SUPPORT / "Official Minolta" / "Profiles"
+            linear, display = profiles / "MLTF5400p.icc", profiles / "MLTF5400.icc"
+            deep = linear.is_file() and display.is_file()
+            if longer or deep:
+                depth = "16-bit" if deep else "8-bit"
+                setting = f"+{DARK_PREVIEW_EV:g} EV" if longer else "normal exposure"
+                stage_note(f"Dark preview in slot {frame}. Trying one {depth} capture at {setting}.")
+                if deep:
+                    scanner.set_option("mode", "16bit Color")
+                if longer and retry_focus:
+                    retry_focus(DARK_PREVIEW_EV)
+                if state:
+                    state.update(stage=f"Preview · slot {frame} · dark-slide retry")
+                brighter = stage / "longer.tiff"
+                with film_animation(frame) as progress:
+                    scanner.capture(brighter, dpi, ffmpeg, rotation, progress)
+                if deep:
+                    # The review TIFF and its rotation tools use the scanner's
+                    # 8-bit encoding. Convert the linear RGB before comparing.
+                    encoded = stage / "review-rgb.tiff"
+                    subprocess.run([tool("tificc"), "-w8", "-t1", f"-i{linear}", f"-o{display}",
+                                    brighter, encoded], check=True)
+                    brighter = encoded
+                new_low, new_high, new_detail = preview_levels(brighter, ffmpeg)
+                if new_detail and new_low < 245 and (not detail or
+                        (new_high > high and new_high - new_low >= high - low)):
+                    image, exposure = brighter, DARK_PREVIEW_EV if longer else 0.0
+                    detail = True
+            else:
+                stage_note("The driver does not offer a longer scanner exposure.")
+            if not detail:
+                raise ValueError(f"Slot {frame} has no measurable detail in the dark preview. "
+                                 "Check that a mounted slide shows an image against a light. "
+                                 "Restart the launcher with the holder out for calibration, "
+                                 "then try one known-good slide in slot 1.")
+
+        # Publish files before checkpointing them. A failed retry leaves the
+        # previous TIFF and its session entry available for another attempt.
+        ev = state.brightness(frame, preview_ev=exposure) if state else exposure
+        candidate = stage / "review.jpg"
+        write_preview_jpeg(image, candidate, ffmpeg, metadata, soft, ev - exposure)
+        if image == prior:
+            output = prior
+        else:
+            tag_saved(metadata, image)
+            output = new_scan_path(scan_name(datetime.now(), "preview", frame), image, parent)
+        jpeg = preview_jpeg_path(output)
+        jpeg.parent.mkdir(exist_ok=True)
+        try:
+            candidate.replace(jpeg)
+            if state:
+                state.update(**{key: {**state.data[key], str(frame): output.name}},
+                             preview_exposure={**state.data.get("preview_exposure", {}), str(frame): exposure})
+        except OSError:
+            if output != prior:
+                output.unlink(missing_ok=True)
+                jpeg.unlink(missing_ok=True)
+            raise
+        saved[frame] = output
+        if prior and prior != output:
+            prior.unlink(missing_ok=True)
+            preview_jpeg_path(prior).unlink(missing_ok=True)
+        print(f"Saved {output}")
+
+
 def scan_slots(scanner, ffmpeg, slots, preset, label, dpi, mode, factory, metadata, rotations, saved,
                autofocus, preview_dir=None, soft=False, preview_focus=None, state=None):
     for index, frame in enumerate(slots, 1):
@@ -626,41 +731,60 @@ def scan_slots(scanner, ffmpeg, slots, preset, label, dpi, mode, factory, metada
         if state:
             state.update(stage=f"{label} · slot {frame} · positioning")
         scanner.set_option("frame", frame)
-        if autofocus and preview_focus is not None and frame in preview_focus:
-            position = preview_focus[frame]
-            scanner.set_option("focus-position", position)
-            stage_note(f"Applied saved focus {position:+d} for slot {frame}.", status=True)
-        elif autofocus:
-            if state:
-                state.update(stage=f"{label} · slot {frame} · autofocus")
-            stage_note(f"Autofocusing on the center of slot {frame}…")
-            with film_animation(frame) as progress:
-                focus = scanner.autofocus(progress)
-            if focus is None:
-                stage_note("Focus target had too little detail. Using the nominal lens position.", status=True)
-            else:
-                if preview_focus is not None:
-                    preview_focus[frame] = focus
-                if state:
-                    state.remember("focus", frame, focus)
-                stage_note(f"Focus set to {focus:+d}.", status=True)
         scanner.set_option("mode", mode)
         scanner.set_option("resolution", dpi)
         scanner.set_option("infra-red", int(preset == "dust"))
-        if preset != "preview" and state and any(state.data.get("brightness", {}).values()):
-            ev = state.brightness(frame)
-            # Always restore 100% for a neutral slot following an adjusted one.
-            percent = round(100 * 2 ** ev)
-            hardware = scanner.set_option("exposure", percent, optional=True)
+        ev = state.brightness(frame) if preset != "preview" and state else 0.0
+        percent = round(100 * 2 ** ev)
+        hardware = scanner.set_option("exposure", percent, optional=True)
+        if preset != "preview" and state:
             state.data.setdefault("optical_exposure", {})
             state.remember("optical_exposure", frame, hardware)
             if ev:
                 method = f"RGB scanner exposure {percent}%" if hardware else "digital adjustment"
                 stage_note(f"Brightness {ev:+.1f} EV · {method}.")
+
+        def measure_focus(sweep_ev):
+            if state:
+                state.update(stage=f"{label} · slot {frame} · autofocus")
+            stage_note(f"Autofocusing on the center of slot {frame}…")
+            with film_animation(frame) as progress:
+                position = scanner.autofocus(progress)
+            if position is None:
+                stage_note("Too little detail for autofocus. Using nominal focus.")
+            else:
+                if preview_focus is not None:
+                    preview_focus[frame] = position
+                if state and preset == "preview":
+                    state.update(focus={**state.data["focus"], str(frame): position},
+                                 focus_exposure={**state.data.get("focus_exposure", {}), str(frame): sweep_ev})
+                elif state:
+                    state.remember("focus", frame, position)
+                stage_note(f"Focus set to {position:+d}.", status=True)
+            return position
+
+        retry_focus = None
+        if autofocus and preview_focus is not None and frame in preview_focus and not allowed_focus(preview_focus[frame]):
+            stage_note(f"Saved focus for slot {frame} is outside the current limit. Measuring near center.")
+            del preview_focus[frame]
+            if state and preset == "preview":
+                key = str(frame)
+                state.update(focus={k: v for k, v in state.data["focus"].items() if k != key},
+                             focus_exposure={k: v for k, v in state.data.get("focus_exposure", {}).items() if k != key})
+        if autofocus and preview_focus is not None and frame in preview_focus:
+            position = preview_focus[frame]
+            scanner.set_option("focus-position", position)
+            stage_note(f"Applied saved focus {position:+d} for slot {frame}.", status=True)
+        elif autofocus and measure_focus(ev if hardware else 0.0) is None:
+            retry_focus = measure_focus
         if state:
             state.update(stage=f"{label} · slot {frame} · capture")
-        scan_frame(scanner, ffmpeg, preset, frame, dpi, factory, metadata,
-                   len(slots) > 1, preview_dir, rotations[frame], saved, soft, state)
+        if preset == "preview":
+            save_preview(scanner, ffmpeg, frame, dpi, rotations[frame], metadata, soft, preview_dir,
+                         saved, state, retry_focus)
+        else:
+            scan_frame(scanner, ffmpeg, preset, frame, dpi, factory, metadata,
+                       len(slots) > 1, preview_dir, rotations[frame], saved, soft, state)
         try:
             capacity = scanner.holder_capacity()  # the TIFF is saved before reporting a parking fault
             remaining = slots[index:]
@@ -938,14 +1062,21 @@ def run_batch(args, scanner=None, *, new_batch=False, state=None, continuing=Non
             path = previews[slot]
             if path.stat().st_ino != turn["inode"]:
                 rotations[slot] = turn["angle"]
-            write_preview_jpeg(path, preview_jpeg_path(path), ffmpeg, metadata, soft, state.brightness(slot))
+            write_preview_jpeg(path, preview_jpeg_path(path), ffmpeg, metadata, soft, state.render_ev(slot, preview=True))
             state.data["rotations"][str(slot)] = rotations[slot]
             state.update(turn=None)
         if selected is None or preset == "preview":
-            for slot, path in previews.items():
+            # Older versions recorded blank previews as completed. Reuse the TIFF
+            # as the meter reading, then acquire only the longer exposure.
+            for slot, path in list(previews.items()):
+                if (resuming and str(slot) not in state.data.get("preview_exposure", {}) and
+                        preview_levels(path, ffmpeg)[1] <= DARK_PREVIEW_WHITE):
+                    del previews[slot]
+                    continue
                 refresh = resuming and str(slot) in state.data.get("brightness", {})
                 if refresh or not preview_jpeg_path(path).is_file():
-                    write_preview_jpeg(path, preview_jpeg_path(path), ffmpeg, metadata, soft, state.brightness(slot))
+                    write_preview_jpeg(path, preview_jpeg_path(path), ffmpeg, metadata, soft,
+                                       state.render_ev(slot, preview=True))
         if reviewed and selected is None and state.folder:
             state.folder.mkdir(parents=True, exist_ok=True)
         if not reviewed:
@@ -1025,7 +1156,7 @@ def run_batch(args, scanner=None, *, new_batch=False, state=None, continuing=Non
                     raw = state.artifact("outputs", slot)
                     if path == raw and state.needs_render(slot, soft):
                         scans[slot] = write_soft_tiff(raw, metadata, output_dpi, bits,
-                                                     ev=state.brightness(slot), auto=soft,
+                                                     ev=state.render_ev(slot), auto=soft,
                                                      optical=state.optical_exposure(slot))
             for slot in selected:
                 final = saved.get(slot)
@@ -1099,11 +1230,7 @@ def scan_frame(scanner, ffmpeg, preset, frame, dpi, factory, metadata, multiple,
             else:
                 output = new_scan_path(name, image, preview_dir)
             saved[frame] = output
-            if preset == "preview":
-                report_flat_shadows(output, ffmpeg)
-                write_preview_jpeg(output, preview_jpeg_path(output), ffmpeg, metadata, soft,
-                                   state.brightness(frame) if state else 0.0)
-            if soft and preset != "preview":
+            if soft:
                 print(f"Captured slot {frame} for Auto tone.")
             else:
                 print(f"Saved {output}")

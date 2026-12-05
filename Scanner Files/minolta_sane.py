@@ -1,6 +1,8 @@
 """One Avision SANE session for the original Minolta DiMAGE Scan Elite 5400."""
 import ctypes as c
 import hashlib
+import io
+import math
 import re
 import subprocess
 import sys
@@ -13,7 +15,33 @@ BACKEND = Path(__file__).resolve().parent / "Driver" / "libsane-minolta5400.so"
 ROTATION_FILTERS = {0: "null", 90: "transpose=clock", 180: "hflip,vflip", 270: "transpose=cclock"}
 Int, String, Handle = c.c_int, c.c_char_p, c.c_void_p
 Ptr = c.POINTER
-FocusProgress = c.CFUNCTYPE(None, Int, Int)
+FOCUS_LIMIT = 32  # Keep in sync with the private backend's minolta_focus_range.
+
+
+def allowed_focus(position):
+    return type(position) is int and -FOCUS_LIMIT <= position <= FOCUS_LIMIT
+
+
+def focus_score(raw, width, height, fmt):
+    """Mean squared contrast in the center crop, averaging 2×2 pixels to reduce noise."""
+    if fmt == "rgb24":
+        rgb = raw
+    elif fmt == ("rgb48le" if sys.byteorder == "little" else "rgb48be"):
+        # Map linear 16-bit samples to scoring levels while retaining shadow contrast.
+        rgb = bytes(map(math.isqrt, memoryview(raw).cast("H")))
+    else:
+        raise ValueError("Unexpected autofocus sample format.")
+    if min(width, height) < 12 or len(rgb) != 3 * width * height:
+        raise ValueError("Incomplete autofocus sample.")
+    gray = bytes((r + 2 * g + b) // 4 for r, g, b in zip(rgb[::3], rgb[1::3], rgb[2::3]))
+    rows = []
+    for y in range(2, height - 3, 2):
+        start = y * width
+        rows.append([(gray[i] + gray[i + 1] + gray[i + width] + gray[i + width + 1]) / 4
+                     for i in range(start + 2, start + width - 3, 2)])
+    energy = sum((a - b) ** 2 + (a - c) ** 2 for row, below in zip(rows, rows[1:])
+                 for a, b, c in zip(row, row[1:], below))
+    return energy / ((len(rows) - 1) * (len(rows[0]) - 1))
 
 
 class Device(c.Structure):
@@ -63,6 +91,7 @@ def backend():
         "sane_get_devices": (Int, [Ptr(devices), Int]),
         "sane_avision_minolta_startup_status": (Int, [String, Ptr(c.c_char), Ptr(Int), Ptr(Int)]),
         "sane_avision_minolta_load_firmware": (Int, [String, c.c_void_p, c.c_size_t]),
+        "sane_avision_minolta_set_frame_focus": (Int, [Handle, Int, Int]),
         "sane_open": (Int, [String, Ptr(Handle)]),
         "sane_get_option_descriptor": (Ptr(Option), [Handle, Int]),
         "sane_control_option": (Int, [Handle, Int, Int, Handle, Ptr(Int)]),
@@ -170,6 +199,7 @@ class Scanner:
     def __init__(self, lib, handle, loaded_at_open=False):
         self.lib, self.handle = lib, handle
         self.loaded_at_open = loaded_at_open
+        self.focus_frame = None
 
     def option(self, name, *, optional=False):
         index = 0
@@ -214,6 +244,12 @@ class Scanner:
         check(self.lib, status, "Holder ejection")
 
     def set_option(self, name, value, *, optional=False):
+        if name == "focus-position":
+            if not allowed_focus(value) or self.focus_frame is None:
+                raise ValueError("Focus requires a selected frame and a position between −32 and +32.")
+            status = self.lib.sane_avision_minolta_set_frame_focus(self.handle, self.focus_frame, value)
+            check(self.lib, status, f"Setting focus to {value:+d}")
+            return True
         option = self.option(name, optional=optional)
         if option is None:
             return False
@@ -230,30 +266,68 @@ class Scanner:
         check(self.lib, status, action)
         if info.value & 1:
             raise ValueError(f"The driver could not set {name} to exactly {value}.")
+        if name == "frame":
+            self.focus_frame = value
         return True
 
-    def autofocus(self, progress=None):
-        """Measure the center of this frame in one FS-V4 optical focus sweep."""
-        try:
-            sweep = self.lib.sane_avision_minolta_autofocus
-        except AttributeError as error:
-            raise ValueError("The installed Minolta driver needs rebuilding for native autofocus.") from error
-        sweep.restype = Int
-        sweep.argtypes = [Handle, Ptr(Int), Ptr(Int), FocusProgress]
-        position, confident = Int(), Int()
-        def report(done, total):
-            if done == total:
-                progress("Applying focus", 0, 0)
-            else:
-                progress("Focus sweep", done, total)
-        if progress:
-            progress("Focus sweep", 0, 0)
-        callback = FocusProgress(report) if progress else FocusProgress()
-        status = sweep(self.handle, c.byref(position), c.byref(confident), callback)
-        check(self.lib, status, "Native autofocus")
-        return position.value if confident.value else None
+    def option_value(self, name):
+        index, desc = self.option(name)
+        value = c.create_string_buffer(desc.size) if desc.type == 3 else Int()
+        check(self.lib, self.lib.sane_control_option(self.handle, index, 0, c.byref(value), None),
+              f"Reading {name}")
+        return value.value.decode() if desc.type == 3 else value.value
 
-    def read_capture(self, raw, progress=None):
+    def autofocus(self, progress=None):
+        """Measure a 2 mm center crop at fixed lens positions, at the selected RGB exposure."""
+        names = ("mode", "resolution", "infra-red", "tl-x", "tl-y", "br-x", "br-y")
+        saved = {name: self.option_value(name) for name in names}
+        crop = {}
+        for axis in ("x", "y"):
+            low, high = saved["tl-" + axis], saved["br-" + axis]
+            half = min(65536, (high - low) // 2)  # SANE fixed-point millimetres
+            if half <= 0:
+                raise ValueError("Empty autofocus area.")
+            middle = (low + high) // 2
+            crop["tl-" + axis], crop["br-" + axis] = middle - half, middle + half
+        mode = "16bit Color" if saved["mode"] == "16bit Color" else "Color"
+        settings = {"mode": mode, "resolution": 5400, "infra-red": 0, **crop}
+        for name, value in settings.items():
+            if value != saved[name]:
+                self.set_option(name, value)
+
+        scores = {}
+        def measure(position):
+            if progress:
+                progress(f"Focus {position:+d}", len(scores), 4)
+            self.set_option("focus-position", position)
+            raw = io.BytesIO()
+            fmt, width, height = self.read_capture(raw, limit=2 * 1024 * 1024)
+            scores[position] = focus_score(raw.getvalue(), width, height, fmt)
+            return scores[position]
+
+        step = FOCUS_LIMIT // 2
+        center = measure(0)
+        if center > 0:
+            if measure(-step) > center * 1.04:
+                measure(-FOCUS_LIMIT)
+            elif measure(step) > center * 1.04:
+                measure(FOCUS_LIMIT)
+        peak = max(scores, key=scores.get)
+        confident = scores[peak] > max(1.0, min(scores.values()) * 1.04)
+        position = peak if confident else 0
+        if confident and peak - step in scores and peak + step in scores:
+            left, right = scores[peak - step], scores[peak + step]
+            if scores[peak] > max(left, right):
+                # Interpolate only inside a measured bracket around a local peak.
+                position += round(step * (right - left) / (2 * (2 * scores[peak] - left - right)))
+        if len(scores) > 1:
+            self.set_option("focus-position", position)
+        for name in settings:
+            if settings[name] != saved[name]:
+                self.set_option(name, saved[name])
+        return position if confident else None
+
+    def read_capture(self, raw, progress=None, *, limit=None):
         check(self.lib, self.lib.sane_start(self.handle), "Starting capture")
         params = Parameters()
         check(self.lib, self.lib.sane_get_parameters(self.handle, c.byref(params)), "Reading image dimensions")
@@ -272,6 +346,8 @@ class Scanner:
             if status == 5:  # SANE_STATUS_EOF
                 break
             check(self.lib, status, "Reading scan data")
+            if limit is not None and raw.tell() + length.value > limit:
+                raise ValueError("The scanner exceeded the autofocus crop.")
             raw.write(view[:length.value])
             if progress:
                 progress("Reading", raw.tell(), expected)

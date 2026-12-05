@@ -692,7 +692,7 @@ def draw_thumbnail(screen, thumb, top, left, height, width, color):
                 screen.addch(top + row, left + col, ramp[gray * (len(ramp) - 1) // 255])
 
 
-def review_frames(screen, previews, ffmpeg, production, rotations, turn, stops, adjust):
+def review_frames(screen, previews, ffmpeg, production, rotations, turn, stops, proposals, adjust):
     slots = list(previews)
     marked = set(slots)
     focus, shown = 0, slots[0]
@@ -745,6 +745,8 @@ def review_frames(screen, previews, ffmpeg, production, rotations, turn, stops, 
             if top + count < len(items):
                 line(screen, bottom, list_width + 2, "↓", curses.A_DIM)
             header = f"Slot {shown} · {stops[shown]:+.1f} EV"
+            if inner >= 25:
+                header = f"Slot {shown} · Scan {stops[shown]:+.1f} EV"
             if inner > len(header) + len(ROTATION_LABELS[rotations[shown]]) + 5:
                 header += f" · {ROTATION_LABELS[rotations[shown]]}"
             title = f" {header} "[:max(0, inner - 1)]
@@ -754,11 +756,17 @@ def review_frames(screen, previews, ffmpeg, production, rotations, turn, stops, 
                 line(screen, row, left, "│", tint)
                 line(screen, row, right, "│", tint)
             line(screen, bottom, left, "└" + "─" * inner + "┘", tint)
+            ev, source = proposals[shown]
+            proposal = f"Proposed {ev:+.1f} EV"
+            lines = textwrap.wrap(f"{proposal} ({source})", width=inner)
+            for row, part in enumerate(lines, 5):
+                line(screen, row, left + 1, part, tint | curses.A_BOLD)
+            image_top = 5 + len(lines)
             if thumbs[shown]:
-                draw_thumbnail(screen, thumbs[shown], 5, left + 1, bottom - 5, inner, color)
+                draw_thumbnail(screen, thumbs[shown], image_top, left + 1, bottom - image_top, inner, color)
             else:
                 message = textwrap.wrap("No thumbnail. O opens the full-quality JPEG.", max(1, inner - 2))
-                start = max(5, (5 + bottom) // 2 - len(message) // 2)
+                start = max(image_top, (image_top + bottom) // 2 - len(message) // 2)
                 for row, part in enumerate(message[:bottom - start], start):
                     line(screen, row, left + 1 + (inner - len(part)) // 2, part, curses.A_DIM)
             selected = ", ".join(str(slot) for slot in slots if slot in marked) or "none"
@@ -766,7 +774,7 @@ def review_frames(screen, previews, ffmpeg, production, rotations, turn, stops, 
                 line(screen, height - 3, 2, notice, curses.A_BOLD)
             else:
                 line(screen, height - 3, 2, f"{production}  ·  Selected: {selected}")
-            hints(screen, height - 2, [("+/-", "brightness"), ("0", "reset"), ("L/R", "rotate"),
+            hints(screen, height - 2, [("+/-", "EV"), ("A", "proposed"), ("0", "zero"), ("L/R", "rotate"),
                                        ("Space", "mark"), ("Return", "confirm")])
             hints(screen, height - 1, [("↑↓", "move"), ("O", "open"), ("P", "path"),
                                        ("Q", "finish & eject")], bar=True)
@@ -803,9 +811,9 @@ def review_frames(screen, previews, ffmpeg, production, rotations, turn, stops, 
             focus = (focus + 1) % (len(slots) + 2)
         elif key in (curses.KEY_HOME, curses.KEY_END):
             focus = 0 if key == curses.KEY_HOME else len(slots) + 1
-        elif focus < len(slots) and key in ("+", "=", "-", "0"):
+        elif focus < len(slots) and key in ("+", "=", "-", "0", "a", "A"):
             try:
-                adjust(shown, {"0": 0.0, "-": -0.5, "=": 0.5, "+": 0.5}[key])
+                adjust(shown, {"0": 0.0, "-": -0.5, "=": 0.5, "+": 0.5, "a": None}[key.lower()])
                 thumbs.pop(shown, None)
                 notice = f"Slot {shown} · Brightness {stops[shown]:+.1f} EV"
             except (OSError, ValueError, subprocess.CalledProcessError):

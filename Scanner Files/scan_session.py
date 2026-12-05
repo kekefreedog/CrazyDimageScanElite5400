@@ -103,10 +103,32 @@ class BatchSession:
         self.data[key][str(slot)] = value
         self.save()
 
-    def brightness(self, slot):
-        ev = self.data.get("brightness", {}).get(str(slot), 0.0)
+    def preview_exposure(self, slot):
+        ev = self.data.get("preview_exposure", {}).get(str(slot), 0.0)
+        if type(ev) not in (int, float) or not 0 <= ev <= 3:
+            raise ValueError(f"Invalid saved preview exposure for slot {slot}.")
+        return ev
+
+    def exposure_proposal(self, slot, *, preview_ev=None):
+        exposures = self.data.get("focus_exposure", {})
+        if str(slot) in exposures:
+            ev = exposures[str(slot)]
+            if type(ev) not in (int, float) or not -2 <= ev <= 3 or (ev * 2) % 1:
+                raise ValueError(f"Invalid saved autofocus exposure for slot {slot}.")
+            return ev, "autofocus"
+        return (self.preview_exposure(slot) if preview_ev is None else preview_ev), "preview"
+
+    def brightness(self, slot, *, preview_ev=None):
+        proposed, _ = self.exposure_proposal(slot, preview_ev=preview_ev)
+        ev = self.data.get("brightness", {}).get(str(slot), proposed)
         if type(ev) not in (int, float) or not -2 <= ev <= 3 or (ev * 2) % 1:
             raise ValueError(f"Invalid saved brightness for slot {slot}.")
+        return ev
+
+    def render_ev(self, slot, *, preview=False):
+        ev = self.brightness(slot)
+        if preview or self.optical_exposure(slot):
+            ev -= self.preview_exposure(slot)
         return ev
 
     def optical_exposure(self, slot):

@@ -1,0 +1,12 @@
+{
+  "preset": "dust",
+  "slots": "1-4",
+  "date": "1999-08",
+  "caption": "Ouistreham Aout 1999",
+  "job": "Default/Default",
+  "bits": 8,
+  "preview_first": true,
+  "autofocus": true,
+  "soft_contrast": true,
+  "rotation": 0
+}

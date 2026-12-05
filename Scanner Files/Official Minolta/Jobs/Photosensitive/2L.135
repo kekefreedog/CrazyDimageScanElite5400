@@ -1,0 +1,23 @@
+<JobName>
+<Japanese>é ê^ÉvÉäÉìÉg(2L)</Japanese>
+<English>2L</English>
+</JobName>
+
+<ScanSetting>
+<inputLock>OFF</inputLock>
+<outputLock>ON</outputLock>
+<inputRes>2065</inputRes>
+<outputRes>400</outputRes>
+<times>516</times>
+<unit>mm</unit>
+<inputSizeW>34.50</inputSizeW>
+<inputSizeH>24.61</inputSizeH>
+<outputSizeW>178.00</outputSizeW>
+<outputSizeH>127.00</outputSizeH>
+<trimmingSizeW>915</trimmingSizeW>
+<trimmingSizeH>654</trimmingSizeH>
+<GUIxOffset>0</GUIxOffset>
+<GUIyOffset>30</GUIyOffset>
+<xLength>2000</xLength>
+<yLength>2803</yLength>
+</ScanSetting>
